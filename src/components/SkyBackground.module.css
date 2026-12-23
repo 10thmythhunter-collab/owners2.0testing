@@ -1,0 +1,32 @@
+.sky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  /* lvh keeps the size stable while a phone's browser bar hides and shows. */
+  height: var(--screen-height, 100lvh);
+  pointer-events: none;
+  /* Seen while the scene loads, or if WebGL or the network is unavailable. */
+  background: linear-gradient(#2f6fc2, #3f82d3 50%, #50a2f0);
+}
+
+.sky::before,
+.sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Color burn deepens the blue but leaves the bright sun almost untouched.
+   A darker color here gives a darker sky. */
+.sky::before {
+  background: rgb(215 185 120);
+  mix-blend-mode: color-burn;
+}
+
+/* The scene gets lighter towards the bottom; this evens it out. */
+.sky::after {
+  background: linear-gradient(transparent 25%, rgb(8 32 84 / 0.4));
+}

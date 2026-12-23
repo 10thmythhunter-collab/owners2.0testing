@@ -1,0 +1,63 @@
+:root {
+  --font-sans: -apple-system, 'SF Pro', 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-nav: Inter, var(--font-sans);
+
+  --color-bg: #f0f1f6;
+  --color-surface: #fff;
+  --color-text: #1e1e1e;
+  --color-text-muted: #1e1e1e99;
+  --color-navy: #16306a;
+  --color-navy-soft: #16306a14;
+
+  /* 16px on phones; grows on wider screens so content stays at most 528px wide. */
+  --page-gutter: max(16px, (100% - 528px) / 2);
+  /* Gap under the floating navigation, clear of the home indicator. */
+  --nav-offset: max(22px, env(safe-area-inset-bottom));
+
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 2px solid #4b83e6;
+  outline-offset: 2px;
+}

@@ -1,0 +1,152 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 16px var(--page-gutter) 0;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--color-surface);
+  box-shadow: 0 8px 24px #0d1f4d1f;
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 590;
+  line-height: 24px;
+}
+
+.body {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.donut {
+  position: relative;
+  flex: none;
+  width: 112px;
+  height: 112px;
+}
+
+.donut img {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.donut .capStart {
+  top: 100.23px;
+  left: 41.73px;
+}
+
+.donut .capEnd {
+  top: 14.79px;
+  left: 86.21px;
+}
+
+.donutLabel {
+  position: absolute;
+  inset: 35px 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.donutLabel span {
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.donutLabel strong {
+  font-size: 22px;
+  font-weight: 590;
+  line-height: 28px;
+}
+
+.legend {
+  display: flex;
+  flex: 0 1 160px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.legend dt,
+.stats dt {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.legend dd {
+  margin-top: 4px;
+  font-size: 24px;
+  font-weight: 590;
+  line-height: 28px;
+}
+
+.legendDivider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  height: 39px;
+}
+
+.legendDivider img {
+  flex: none;
+  transform: rotate(90deg);
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  margin-top: -1px;
+}
+
+.stats {
+  display: flex;
+  gap: 8px;
+}
+
+.stats > div {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: #16306a0a;
+}
+
+.stats dd {
+  margin-top: 8px;
+  font-size: 24px;
+  font-weight: 590;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+}
+
+/* Option B: liquid glass */
+[data-variant='b'] .donut img,
+[data-variant='b'] .divider,
+[data-variant='b'] .legendDivider img {
+  filter: brightness(0) invert(1);
+}
+
+[data-variant='b'] .donut .donutTrack,
+[data-variant='b'] .divider,
+[data-variant='b'] .legendDivider img {
+  /* These assets are nearly transparent; the shadows stack them to a visible strength. */
+  filter: brightness(0) invert(1) drop-shadow(0 0 0 #fff) drop-shadow(0 0 0 #fff);
+}
+
+[data-variant='b'] .donutLabel span,
+[data-variant='b'] .legend dt,
+[data-variant='b'] .stats dt {
+  color: var(--glass-muted);
+}
+
+[data-variant='b'] .stats > div {
+  background: var(--glass-inner);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
+}

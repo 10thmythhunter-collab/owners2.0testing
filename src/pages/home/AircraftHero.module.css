@@ -1,0 +1,210 @@
+.hero {
+  text-shadow: 0 1px 4px rgb(12 42 96 / 0.35);
+  margin: 10px var(--page-gutter) 0;
+  color: #fff;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  padding: 16px 8px;
+  border-radius: 16px 16px 0 0;
+  /* Navy tint plus strong blur keep the white text readable over the sky. */
+  background: rgba(1, 27, 76, 0.129);
+  backdrop-filter: blur(24px);
+}
+
+.header {
+  /* Keeps the white logo and title readable when the sun is behind them. */
+  filter: drop-shadow(0 0 1px rgb(12 42 96 / 0.5)) drop-shadow(0 1px 5px rgb(12 42 96 / 0.55));
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+}
+
+.logoDivider {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  height: 35px;
+}
+
+.logoDivider img {
+  flex: none;
+  transform: rotate(90deg);
+}
+
+.identity {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  height: 43px;
+}
+
+.identity h1 {
+  font: inherit;
+}
+
+.selector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: #f3f3f3;
+  font-size: 24px;
+  font-weight: 510;
+  line-height: 29px;
+}
+
+.registration {
+  color: #f3f3f3cc;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 14px;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  margin-top: -1px;
+}
+
+.location {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  width: 100%;
+  font-weight: 400;
+  line-height: 17px;
+  white-space: nowrap;
+}
+
+.airportCode {
+  margin-right: 3px;
+  font-size: 14px;
+}
+
+.airportName {
+  overflow: hidden;
+  color: #f3f3f3cc;
+  font-size: 12px;
+  text-overflow: ellipsis;
+}
+
+.aircraft {
+  position: relative;
+  width: 100%;
+  max-width: 317.616px;
+  margin-bottom: 9.9px;
+}
+
+.aircraftCrop {
+  position: relative;
+  aspect-ratio: 317.616 / 109.235;
+  overflow: hidden;
+}
+
+.aircraftCrop img {
+  position: absolute;
+  top: -30.02%;
+  left: -1.81%;
+  width: 103.44%;
+  height: 173.13%;
+}
+
+.aircraftShadow {
+  position: absolute;
+  top: 83.68%;
+  left: 2.65%;
+  width: 93.06%;
+  height: 33.27%;
+}
+
+.prices {
+  width: 100%;
+  padding: 0 8px;
+}
+
+.prices dt {
+  color: #ffffff99;
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+}
+
+.cost {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.cost dd {
+  color: #ffffff99;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.cost strong {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.signals {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 8px 16px;
+  border-radius: 0 0 16px 16px;
+  background: linear-gradient(#ffffff2e, #ffffff2e), rgb(12 42 96 / 0.28);
+  backdrop-filter: blur(24px);
+  font-family: var(--font-nav);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.chip {
+  padding: 4px 8px;
+  border-radius: 16px;
+  background: #ffffff14;
+}
+
+.chip img {
+  transform: scaleY(-1);
+}
+
+.arrow {
+  margin-left: auto;
+}
+
+/* Option B: liquid glass. The whole card is one pane, so its parts drop their own blur. */
+[data-variant='b'] .hero {
+  border-radius: 20px;
+}
+
+[data-variant='b'] .body {
+  background: none;
+  backdrop-filter: none;
+}
+
+[data-variant='b'] .signals {
+  border-radius: 0 0 20px 20px;
+  background: var(--glass-inner);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
+  backdrop-filter: none;
+}

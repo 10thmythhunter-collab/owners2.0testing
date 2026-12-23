@@ -1,0 +1,55 @@
+/* Option B, liquid glass. Every element with `data-surface` becomes a pane of glass;
+   the details inside each pane are at the end of that component's own CSS file. */
+[data-variant='b'] {
+  --glass-text: #fff;
+  --glass-muted: rgb(255 255 255 / 0.74);
+  --glass-inner: rgb(255 255 255 / 0.11);
+}
+
+[data-variant='b'] [data-surface] {
+  position: relative;
+  border-color: transparent;
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.24), rgb(255 255 255 / 0.07) 45%, rgb(255 255 255 / 0.13)),
+    rgb(14 44 104 / 0.24);
+  backdrop-filter: blur(18px) saturate(1.1);
+  box-shadow:
+    inset 0 1px 10px rgb(255 255 255 / 0.16),
+    inset 0 -8px 18px rgb(255 255 255 / 0.05),
+    0 10px 28px rgb(6 20 62 / 0.26);
+  color: var(--glass-text);
+}
+
+/* Light caught on the glass edge: bright top left, faint in between, soft bottom right. */
+[data-variant='b'] [data-surface]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    145deg,
+    rgb(255 255 255 / 0.85),
+    rgb(255 255 255 / 0.18) 28%,
+    rgb(255 255 255 / 0.1) 68%,
+    rgb(255 255 255 / 0.55)
+  );
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* The sun sits behind this card, so it gets more tint and blur. */
+[data-variant='b'] [data-surface='hero'] {
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.05) 45%, rgb(255 255 255 / 0.1)),
+    rgb(14 44 104 / 0.34);
+  backdrop-filter: blur(24px) saturate(1.1);
+}
+
+/* The bar floats over text, so it needs more blur and tint to stay readable. */
+[data-variant='b'] [data-surface='bar'] {
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.1)),
+    rgb(14 44 104 / 0.5);
+  backdrop-filter: blur(20px) saturate(1.1);
+}

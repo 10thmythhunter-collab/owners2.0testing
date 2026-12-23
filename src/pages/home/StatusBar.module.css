@@ -1,0 +1,75 @@
+/* On phones this only reserves space for the real status bar. */
+.bar {
+  height: env(safe-area-inset-top);
+  overflow: hidden;
+}
+
+.bar > * {
+  display: none;
+}
+
+/* Keep this condition in sync with DeviceFrame.module.css. */
+@media (min-width: 768px) and (min-height: 500px) {
+  .bar {
+    display: flex;
+    align-items: center;
+    height: 62px;
+    padding: 3px 8px 0;
+    color: #fff;
+  }
+
+  .bar > .time,
+  .bar > .island {
+    display: block;
+  }
+
+  .bar > .levels {
+    display: flex;
+  }
+}
+
+.time {
+  text-shadow: 0 1px 4px rgb(12 42 96 / 0.45);
+  flex: 1;
+  font-size: 17.67px;
+  font-weight: 590;
+  line-height: 22px;
+  text-align: center;
+}
+
+.island {
+  width: 95px;
+}
+
+.levels {
+  flex: 1;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.cellular {
+  display: flex;
+  gap: 2.333px;
+  align-items: flex-end;
+  padding-top: 1.333px;
+}
+
+.cellular i {
+  width: 3.333px;
+  height: 6.333px;
+  border-radius: 4px;
+  background: currentColor;
+}
+
+.cellular i:nth-child(2) {
+  height: 8.67px;
+}
+
+.cellular i:nth-child(3) {
+  height: 11px;
+}
+
+.cellular i:nth-child(4) {
+  height: 13.667px;
+}

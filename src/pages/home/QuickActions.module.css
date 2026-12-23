@@ -1,0 +1,112 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 36px var(--page-gutter) 0;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--color-surface);
+  box-shadow: 0 8px 24px #0d1f4d1f;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.action {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  border-radius: 12px;
+  color: #16306ab3;
+  font-size: 12px;
+  font-weight: 510;
+  line-height: 16px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-navy-soft);
+}
+
+.primary {
+  color: var(--color-navy);
+  font-weight: 590;
+}
+
+.primary .icon {
+  border: 4px solid #16306a29;
+  background: var(--color-navy) padding-box;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  margin-top: -1px;
+}
+
+.title {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 4px;
+  color: var(--color-navy);
+  font-size: 14px;
+  font-weight: 590;
+  line-height: 24px;
+}
+
+.note {
+  color: #1e1e1e66;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* Option B: liquid glass */
+[data-variant='b'] .action {
+  color: var(--glass-muted);
+}
+
+[data-variant='b'] .icon {
+  background: var(--glass-inner);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.4), inset 0 -1px 1px rgb(255 255 255 / 0.12);
+}
+
+[data-variant='b'] .icon img,
+[data-variant='b'] .title img,
+[data-variant='b'] .divider {
+  filter: brightness(0) invert(1);
+}
+
+[data-variant='b'] .divider {
+  /* These assets are nearly transparent; the shadows stack them to a visible strength. */
+  filter: brightness(0) invert(1) drop-shadow(0 0 0 #fff) drop-shadow(0 0 0 #fff);
+}
+
+[data-variant='b'] .primary {
+  color: var(--glass-text);
+}
+
+[data-variant='b'] .primary .icon {
+  border-color: rgb(255 255 255 / 0.28);
+  background: #fff padding-box;
+  box-shadow: none;
+}
+
+[data-variant='b'] .primary .icon img {
+  filter: brightness(0);
+}
+
+[data-variant='b'] .title {
+  color: var(--glass-text);
+}
+
+[data-variant='b'] .note {
+  color: var(--glass-muted);
+}

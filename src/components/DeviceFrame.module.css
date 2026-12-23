@@ -1,0 +1,207 @@
+/* Phones: the wrappers disappear and the page scrolls normally. */
+.stage,
+.device,
+.screen,
+.scroller {
+  display: contents;
+}
+
+.phone {
+  display: none;
+}
+
+/* Keep this condition in sync with StatusBar.module.css. The height check
+   leaves out phones in landscape. */
+@media (min-width: 768px) and (min-height: 500px) {
+  .stage {
+    /* Shrinks the 916px tall phone when the window is shorter. */
+    --device-scale: min(1, tan(atan2(100svh - 48px, 916px)));
+
+    display: grid;
+    place-items: center;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .device {
+    position: relative;
+    display: block;
+    width: 440px;
+    height: 916px;
+    margin: -458px 0;
+    transform: scale(var(--device-scale));
+  }
+
+  .screen {
+    /* `contain: paint` makes fixed children stick to this screen, not the window. */
+    position: absolute;
+    top: 21px;
+    left: 19px;
+    display: block;
+    width: 402px;
+    height: 874px;
+    overflow: hidden;
+    contain: paint;
+    border-radius: 57px;
+    background: var(--color-bg);
+  }
+
+  .scroller {
+    --page-min-height: 100%;
+    --screen-height: 100%;
+
+    display: block;
+    height: 100%;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+
+  .scroller::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* The mask cuts out the screen and leaves the Dynamic Island. */
+  .phone {
+    position: absolute;
+    top: 0;
+    left: -5px;
+    display: block;
+    width: 448px;
+    height: 916px;
+    pointer-events: none;
+    mask: url('../assets/device/body-mask.svg') 0 0 / 448px 916px no-repeat;
+  }
+
+  .phone img,
+  .phone i {
+    position: absolute;
+  }
+}
+
+.buttons {
+  top: 191px;
+  left: 6px;
+}
+
+.aluminum {
+  top: 6px;
+  left: 9px;
+}
+
+.rim {
+  top: 4px;
+  left: 7px;
+}
+
+.bezel {
+  top: 14px;
+  left: 17px;
+}
+
+.antennaTopLeft,
+.antennaTopRight,
+.antennaBottomLeft,
+.antennaBottomRight {
+  width: 6px;
+  height: 9px;
+  background: #0000001a;
+}
+
+.antennaTopLeft {
+  top: 98px;
+  left: 9px;
+}
+
+.antennaTopRight {
+  top: 98px;
+  left: 435px;
+}
+
+.antennaBottomLeft {
+  top: 808px;
+  left: 9px;
+}
+
+.antennaBottomRight {
+  top: 808px;
+  left: 435px;
+}
+
+.cameraRing {
+  top: 46px;
+  left: 263px;
+  transform: rotate(1deg);
+}
+
+.cameraLens {
+  top: 48px;
+  left: 265px;
+  transform: rotate(51deg);
+}
+
+.cameraGlintTop {
+  top: 50px;
+  left: 268.3px;
+  mix-blend-mode: screen;
+}
+
+.cameraGlintBottom {
+  top: 53.7px;
+  left: 268.45px;
+  mix-blend-mode: screen;
+}
+
+.speaker {
+  top: 12px;
+  left: 134.08px;
+}
+
+.reflections {
+  position: absolute;
+  top: 6px;
+  left: 9px;
+  width: 432px;
+  height: 904px;
+  mask: url('../assets/device/reflection-mask.svg') 0 0 / 432px 904px no-repeat;
+}
+
+.actionButton,
+.volumeUp,
+.volumeDown {
+  left: -3px;
+  width: 5px;
+  height: 67.5px;
+  border-radius: 1px;
+  background: linear-gradient(
+    #313546 0%,
+    #d1d5f7 2.36%,
+    #737687 9.6%,
+    #3d3f4d 49.15%,
+    #747889 91.68%,
+    #737687 95.86%,
+    #d1d5f7 98.21%,
+    #313546 99.52%
+  );
+  box-shadow: inset 0 0 2px #1f212a;
+  filter: blur(2px);
+  opacity: 0.7;
+}
+
+.actionButton {
+  top: 185px;
+  height: 42px;
+}
+
+.volumeUp {
+  top: 258px;
+}
+
+.volumeDown {
+  top: 343px;
+}
+
+.power {
+  top: 277px;
+  left: 425.5px;
+}
