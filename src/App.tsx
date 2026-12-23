@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { DeviceFrame } from './components/DeviceFrame'
-import { VariantSwitch } from './components/VariantSwitch'
 import { HomePage } from './pages/home/HomePage'
 import { getInitialVariant, saveVariant, type Variant } from './variant'
 
@@ -13,12 +12,9 @@ function App() {
   }
 
   return (
-    <>
-      <DeviceFrame>
-        <HomePage variant={variant} />
-      </DeviceFrame>
-      <VariantSwitch value={variant} onChange={changeVariant} />
-    </>
+    <DeviceFrame>
+      <HomePage variant={variant} onVariantChange={changeVariant} />
+    </DeviceFrame>
   )
 }
 

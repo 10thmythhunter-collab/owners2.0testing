@@ -1,4 +1,5 @@
 import { SkyBackground } from '../../components/SkyBackground'
+import { VariantSwitch } from '../../components/VariantSwitch'
 import type { Variant } from '../../variant'
 import { AircraftHero } from './AircraftHero'
 import { AircraftSheet } from './AircraftSheet'
@@ -8,11 +9,14 @@ import { QuickActions } from './QuickActions'
 import { StatusBar } from './StatusBar'
 import styles from './HomePage.module.css'
 
-export function HomePage({ variant }: { variant: Variant }) {
+type Props = { variant: Variant; onVariantChange: (variant: Variant) => void }
+
+export function HomePage({ variant, onVariantChange }: Props) {
   return (
     <div className={styles.page} data-variant={variant}>
       <SkyBackground />
       <StatusBar />
+      <VariantSwitch value={variant} onChange={onVariantChange} />
       <main>
         <AircraftHero />
         <QuickActions />

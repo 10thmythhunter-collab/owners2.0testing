@@ -8,7 +8,7 @@ const options: { id: Variant; label: string }[] = [
 
 type Props = { value: Variant; onChange: (variant: Variant) => void }
 
-/** Design review control beside the phone. Hidden on real phones. */
+/** Design review control at the top of the screen, above the first card. */
 export function VariantSwitch({ value, onChange }: Props) {
   return (
     <div className={styles.switch} role="group" aria-label="Design option">
