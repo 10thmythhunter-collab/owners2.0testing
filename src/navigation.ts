@@ -1,12 +1,12 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 
-export type Route = 'home' | 'cost-to-run'
+export type Route = 'home' | 'cost-to-run' | 'aira'
 
 let homeScroll = 0
 
 function readRoute(): Route {
   const screen = new URLSearchParams(window.location.search).get('screen')
-  return screen === 'cost-to-run' ? 'cost-to-run' : 'home'
+  return screen === 'cost-to-run' || screen === 'aira' ? screen : 'home'
 }
 
 function urlFor(route: Route) {

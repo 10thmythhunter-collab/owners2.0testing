@@ -10,9 +10,10 @@ type Props = {
   variant: Variant
   onVariantChange: (variant: Variant) => void
   onOpenCost: () => void
+  onOpenAira: () => void
 }
 
-export function HomePage({ variant, onVariantChange, onOpenCost }: Props) {
+export function HomePage({ variant, onVariantChange, onOpenCost, onOpenAira }: Props) {
   return (
     <>
       {SHOW_VARIANT_SWITCH && <VariantSwitch value={variant} onChange={onVariantChange} />}
@@ -22,7 +23,7 @@ export function HomePage({ variant, onVariantChange, onOpenCost }: Props) {
         <MarketCard />
         <AircraftSheet />
       </main>
-      <BottomNav variant={variant} />
+      <BottomNav variant={variant} onOpenAira={onOpenAira} />
     </>
   )
 }

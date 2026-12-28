@@ -1,0 +1,31 @@
+.header {
+  position: relative;
+  z-index: 1;
+  height: 59px;
+  margin-top: 15px;
+}
+
+.back {
+  position: absolute;
+  top: 8px;
+  left: calc(var(--page-gutter) - 10px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  /* The sun is right behind this icon on phones. */
+  background: radial-gradient(closest-side, rgb(12 42 96 / 0.5), rgb(12 42 96 / 0));
+}
+
+/* Starts at the very top of the screen, behind the header, so the cap falls in from above. */
+.mascot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 500px;
+  /* Taps on the mascot squeeze it; the page still scrolls when a swipe starts here. */
+  touch-action: pan-y;
+}

@@ -15,7 +15,7 @@ const tabs = [
   { label: 'Profile', icon: profileIcon },
 ]
 
-export function BottomNav({ variant }: { variant: Variant }) {
+export function BottomNav({ variant, onOpenAira }: { variant: Variant; onOpenAira: () => void }) {
   const [activeTab, setActiveTab] = useState('Home')
 
   return (
@@ -37,7 +37,13 @@ export function BottomNav({ variant }: { variant: Variant }) {
         ))}
       </nav>
 
-      <button type="button" className={styles.orbButton} data-enter="4" aria-label="AI assistant">
+      <button
+        type="button"
+        className={styles.orbButton}
+        data-enter="4"
+        aria-label="AI assistant"
+        onClick={onOpenAira}
+      >
         <AiOrb size={62} />
       </button>
     </div>

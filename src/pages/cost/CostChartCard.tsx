@@ -87,15 +87,19 @@ export function CostChartCard() {
               {bars.map((height, index) => (
                 <i
                   key={height}
-                  className={index === activeBar ? styles.filled : undefined}
-                  style={{ height, '--bar': index } as CSSProperties}
+                  className={index === activeBar ? styles.active : undefined}
+                  style={{ '--height': `${height}px`, '--bar': index } as CSSProperties}
                 />
               ))}
             </div>
           </div>
           <div className={styles.baseBars}>
             {bars.map((height, index) => (
-              <i key={height} style={{ '--bar': index } as CSSProperties} />
+              <i
+                key={height}
+                className={index === activeBar ? styles.active : undefined}
+                style={{ '--bar': index } as CSSProperties}
+              />
             ))}
           </div>
         </div>
