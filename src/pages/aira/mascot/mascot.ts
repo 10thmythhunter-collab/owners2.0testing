@@ -19,6 +19,12 @@ const HAT_FALL = 0.42
 const HAT_DROP_HEIGHT = 4.6
 const INTRO_END = HAT_AT + HAT_FALL
 
+/* Shaking the phone hard throws the cap and glasses off. */
+const SHAKE_STRENGTH = 17 // m/s², well above walking or a firm tap
+const SHAKE_JOLTS = 4 // this many jolts in quick succession count as a shake
+const SHAKE_RETURN = 5 // seconds until the glasses come back
+const SHAKE_COOLDOWN = 30 // seconds before another shake counts
+
 /** While it spins the cloud leans to the right; it straightens up as the spin runs out. */
 const SPIN_LEAN = -0.42
 const STRAIGHTEN_BELOW = 1.3
@@ -42,6 +48,7 @@ const lerp = THREE.MathUtils.lerp
  * Draws the cloud mascot on the canvas and plays its intro: the cloud spins and stops,
  * the sunglasses are put on, then the cap drops on its head. Every landing makes the cloud bobble.
  * Afterwards it follows the tilt of the phone (or the mouse), so it reads as a 3D object.
+ * A tap squeezes it; a hard shake of the phone throws its cap and glasses off for a few seconds.
  * With `animate` off it is drawn dressed and still. Returns a function that cleans everything up.
  */
 export function createCloudMascot(canvas: HTMLCanvasElement, { animate }: { animate: boolean }) {
@@ -145,6 +152,7 @@ export function createCloudMascot(canvas: HTMLCanvasElement, { animate }: { anim
 
   function landHat() {
     hatOn = true
+    isShakenOff = false
     // The cap knocks a ring of vapor out from under its rim, and more from the sides of the squashed cloud.
     for (let i = 0; i < 18; i++) {
       const angle = (i / 18) * Math.PI * 2 + random(-0.15, 0.15)
@@ -170,6 +178,42 @@ export function createCloudMascot(canvas: HTMLCanvasElement, { animate }: { anim
   }
 
   let time = 0
+
+  /* When the glasses and the cap start their way onto the cloud. A shake sets new times for their return. */
+  let glassesAt = GLASSES_AT
+  let hatAt = HAT_AT
+  let lastShake = -Infinity
+  const shakenOff = [
+    { object: glasses, velocity: new THREE.Vector3(), tumble: new THREE.Vector3(), returnsAt: () => glassesAt },
+    { object: hat, velocity: new THREE.Vector3(), tumble: new THREE.Vector3(), returnsAt: () => hatAt },
+  ]
+  let isShakenOff = false
+
+  /**
+   * A hard shake throws the cap and the glasses off. They come back after a few seconds,
+   * and the next shake only counts once the cooldown has passed.
+   */
+  function shakeOff() {
+    if (!hatOn || time - lastShake < SHAKE_COOLDOWN) return
+    lastShake = time
+    isShakenOff = true
+    glassesOn = hatOn = false
+    glassesAt = time + SHAKE_RETURN
+    hatAt = glassesAt + GLASSES_FLIGHT + 0.5
+
+    const [lostGlasses, lostHat] = shakenOff
+    lostGlasses.velocity.set(random(1.6, 2.4), random(2.6, 3.4), random(1.5, 2.5))
+    lostGlasses.tumble.set(random(-7, -4), random(1, 3), random(-5, -2))
+    lostHat.velocity.set(random(-2.2, -1.2), random(4, 5), random(0.5, 1.5))
+    lostHat.tumble.set(random(2, 4), random(-2, 2), random(3, 6))
+
+    // The cloud is startled and wobbles from the shake.
+    surprise.target = 1
+    surprisedUntil = time + 1.4
+    squash.v = 1.8
+    sway.v = 2.4
+    nod.v = -1.6
+  }
 
   let pressed = false
   let surprisedUntil = 0
@@ -207,8 +251,18 @@ export function createCloudMascot(canvas: HTMLCanvasElement, { animate }: { anim
   function advance(dt: number) {
     time += dt
     if (Math.abs(spin.x) < STRAIGHTEN_BELOW) lean.target = 0
-    if (!glassesOn && time >= GLASSES_AT + GLASSES_FLIGHT) landGlasses()
-    if (!hatOn && time >= HAT_AT + HAT_FALL) landHat()
+    if (!glassesOn && time >= glassesAt + GLASSES_FLIGHT) landGlasses()
+    if (!hatOn && time >= hatAt + HAT_FALL) landHat()
+
+    // Shaken off: the cap and the glasses tumble away and fall out of sight.
+    for (const item of shakenOff) {
+      if (!isShakenOff || time >= item.returnsAt()) continue
+      item.object.position.addScaledVector(item.velocity, dt)
+      item.velocity.y -= 9.5 * dt
+      item.object.rotation.x += item.tumble.x * dt
+      item.object.rotation.y += item.tumble.y * dt
+      item.object.rotation.z += item.tumble.z * dt
+    }
     for (const s of springs) stepSpring(s, dt)
 
     if (!pressed && time > surprisedUntil) surprise.target = 0
@@ -237,9 +291,11 @@ export function createCloudMascot(canvas: HTMLCanvasElement, { animate }: { anim
     cloud.rotation.z = lean.x
     setDent(hatOn ? 1 : 0)
 
-    const flight = clamp01((time - GLASSES_AT) / GLASSES_FLIGHT)
-    glasses.visible = time >= GLASSES_AT
-    if (flight < 1) {
+    const flight = clamp01((time - glassesAt) / GLASSES_FLIGHT)
+    glasses.visible = time >= glassesAt || isShakenOff
+    if (isShakenOff && time < glassesAt) {
+      // In the air after a shake: `advance` moves them.
+    } else if (flight < 1) {
       // They appear in front of the face, hover, then speed up towards it.
       const travel = flight ** 2.4
       // The mount swings round to meet the turning face.
@@ -257,9 +313,11 @@ export function createCloudMascot(canvas: HTMLCanvasElement, { animate }: { anim
       glasses.rotation.set(0, 0, glassesTilt.x)
     }
 
-    const fall = clamp01((time - HAT_AT) / HAT_FALL)
-    hat.visible = time >= HAT_AT
-    if (fall < 1) {
+    const fall = clamp01((time - hatAt) / HAT_FALL)
+    hat.visible = time >= hatAt || isShakenOff
+    if (isShakenOff && time < hatAt) {
+      // In the air after a shake.
+    } else if (fall < 1) {
       // Falls faster and faster, straightening up on the way down.
       hat.position.set(HAT_REST.x, HAT_REST.y + HAT_DROP_HEIGHT * (1 - fall * fall), HAT_REST.z)
       hat.rotation.set(HAT_TILT.x + (1 - fall) * 0.5, HAT_TILT.y, HAT_TILT.z - (1 - fall) * 0.45)
@@ -310,6 +368,30 @@ export function createCloudMascot(canvas: HTMLCanvasElement, { animate }: { anim
     lookY.target = clampLook((event.clientY / window.innerHeight) * 2 - 1)
   }
 
+  let jolts = 0
+  let lastJolt = 0
+
+  function onMotion(event: DeviceMotionEvent) {
+    // Movement without gravity where the phone gives it; otherwise how far the total is from gravity alone.
+    const moving = event.acceleration
+    const total = event.accelerationIncludingGravity
+    let strength: number
+    if (moving?.x != null) strength = Math.hypot(moving.x, moving.y ?? 0, moving.z ?? 0)
+    else if (total?.x != null) strength = Math.abs(Math.hypot(total.x, total.y ?? 0, total.z ?? 0) - 9.81)
+    else return
+    if (strength < SHAKE_STRENGTH) return
+
+    const now = performance.now()
+    if (now - lastJolt > 800) jolts = 0
+    // Readings from the same swing of the hand count once.
+    if (now - lastJolt < 80) return
+    lastJolt = now
+    if (++jolts >= SHAKE_JOLTS) {
+      jolts = 0
+      shakeOff()
+    }
+  }
+
   const raycaster = new THREE.Raycaster()
   const pointer = new THREE.Vector2()
 
@@ -328,6 +410,7 @@ export function createCloudMascot(canvas: HTMLCanvasElement, { animate }: { anim
     window.addEventListener('pointerup', release)
     window.addEventListener('pointercancel', release)
     window.addEventListener('deviceorientation', onOrientation)
+    window.addEventListener('devicemotion', onMotion)
     window.addEventListener('pointermove', onPointerMove)
 
     let last: number | undefined
@@ -364,6 +447,7 @@ export function createCloudMascot(canvas: HTMLCanvasElement, { animate }: { anim
     cancelAnimationFrame(frame)
     observer.disconnect()
     window.removeEventListener('deviceorientation', onOrientation)
+    window.removeEventListener('devicemotion', onMotion)
     window.removeEventListener('pointermove', onPointerMove)
     canvas.removeEventListener('pointerdown', onPointerDown)
     window.removeEventListener('pointerup', release)

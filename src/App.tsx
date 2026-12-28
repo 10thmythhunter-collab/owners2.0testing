@@ -3,7 +3,7 @@ import { DeviceFrame } from './components/DeviceFrame'
 import { Screen } from './components/Screen'
 import { useRoute } from './navigation'
 import { AiraPage } from './pages/aira/AiraPage'
-import { requestTiltAccess } from './pages/aira/mascot/tilt'
+import { requestMotionAccess } from './pages/aira/mascot/motionAccess'
 import { CostToRunPage } from './pages/cost/CostToRunPage'
 import { HomePage } from './pages/home/HomePage'
 import { getInitialVariant, saveVariant, type Variant } from './variant'
@@ -31,7 +31,7 @@ function App() {
             onOpenCost={() => open('cost-to-run')}
             onOpenAira={() => {
               // Asked here because iOS only allows it straight after a tap.
-              requestTiltAccess()
+              requestMotionAccess()
               open('aira')
             }}
           />
