@@ -17,7 +17,7 @@ export function DeviceFrame({ children }: { children: ReactNode }) {
     <div className={styles.stage}>
       <div className={styles.device}>
         <div className={styles.screen}>
-          <div className={styles.scroller}>{children}</div>
+          <div className={styles.scroller} data-scroller>{children}</div>
         </div>
 
         <div className={styles.phone} aria-hidden="true">

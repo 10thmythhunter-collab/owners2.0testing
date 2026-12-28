@@ -3,13 +3,14 @@ import falconImage from '../../assets/aircraft-falcon-8x.png'
 import eyeIcon from '../../assets/eye.svg'
 import planeShadow from '../../assets/plane-shadow-card.svg'
 import planeIcon from '../../assets/plane.svg'
+import { SegmentedTabs } from '../../components/SegmentedTabs'
 import styles from './AircraftSheet.module.css'
 
 type TabId = 'match' | 'watching'
 
-const tabs: { id: TabId; label: string; count: number; icon: string }[] = [
-  { id: 'match', label: 'Match', count: 3, icon: planeIcon },
-  { id: 'watching', label: 'Watching', count: 8, icon: eyeIcon },
+const tabs: { id: TabId; label: string; icon: string }[] = [
+  { id: 'match', label: 'Match (3)', icon: planeIcon },
+  { id: 'watching', label: 'Watching (8)', icon: eyeIcon },
 ]
 
 // Placeholder data from the design; it only defines the "Watching" list.
@@ -24,21 +25,8 @@ export function AircraftSheet() {
   const [activeTab, setActiveTab] = useState<TabId>('watching')
 
   return (
-    <section className={styles.sheet} data-surface="sheet">
-      <div className={styles.tabs}>
-        {tabs.map(({ id, label, count, icon }) => (
-          <button
-            key={id}
-            type="button"
-            className={styles.tab}
-            aria-pressed={id === activeTab}
-            onClick={() => setActiveTab(id)}
-          >
-            <img src={icon} alt="" />
-            {label} ({count})
-          </button>
-        ))}
-      </div>
+    <section className={styles.sheet} data-surface="sheet" data-enter="4">
+      <SegmentedTabs tabs={tabs} active={activeTab} onChange={setActiveTab} />
 
       <ul className={styles.list}>
         {aircraft.map(({ id, name, years, matching, image }) => (

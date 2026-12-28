@@ -15,7 +15,7 @@ const actions = [
 
 export function QuickActions() {
   return (
-    <section className={styles.card} data-surface="card">
+    <section className={styles.card} data-surface="card" data-enter="2">
       <div className={styles.actions}>
         {actions.map(({ icon, label, primary }) => (
           <button

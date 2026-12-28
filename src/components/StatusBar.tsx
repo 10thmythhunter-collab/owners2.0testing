@@ -1,5 +1,5 @@
-import batteryIcon from '../../assets/battery.svg'
-import wifiIcon from '../../assets/wifi.svg'
+import batteryIcon from '../assets/battery.svg'
+import wifiIcon from '../assets/wifi.svg'
 import styles from './StatusBar.module.css'
 
 /** Mock iPhone status bar inside the device frame. Real phones show their own. */

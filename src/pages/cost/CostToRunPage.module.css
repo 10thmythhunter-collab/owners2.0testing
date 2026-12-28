@@ -1,0 +1,263 @@
+.header {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  height: 59px;
+  margin-top: 15px;
+  /* Keeps the white logo and title readable when the sun is behind them. */
+  filter: drop-shadow(0 1px 5px rgb(12 42 96 / 0.5));
+}
+
+.back {
+  position: absolute;
+  top: 8px;
+  left: calc(var(--page-gutter) - 10px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  /* The sun is right behind this icon on phones. */
+  background: radial-gradient(closest-side, rgb(12 42 96 / 0.5), rgb(12 42 96 / 0));
+}
+
+.logoDivider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  height: 35px;
+}
+
+.logoDivider img {
+  flex: none;
+  transform: rotate(90deg);
+}
+
+.identity {
+  color: #f3f3f3;
+  white-space: nowrap;
+}
+
+.identity h1 {
+  font-size: 32px;
+  font-weight: 510;
+  line-height: 38px;
+}
+
+.identity p {
+  margin-top: 4px;
+  color: #f3f3f3cc;
+  font-size: 14px;
+  line-height: 17px;
+}
+
+.proforma {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% - 2 * var(--page-gutter));
+  margin: 16px var(--page-gutter) 0;
+  padding: 16px;
+  border-radius: 24px;
+  color: var(--color-navy);
+  text-align: left;
+}
+
+.proforma > img {
+  filter: brightness(0) invert(1);
+}
+
+/* Stays on the clear half; the smoke covers the other one. */
+.proformaText {
+  display: flex;
+  flex: 0 1 62%;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.proformaText strong {
+  font-size: 16px;
+  font-weight: 590;
+  line-height: 22px;
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 40px;
+  /* Bottom space keeps the last row clear of the fixed footer. */
+  padding: 23px calc(var(--page-gutter) - 1px) calc(95px + var(--footer-offset));
+  border: 1px solid #fff;
+  border-bottom: 0;
+  border-radius: 32px 32px 0 0;
+  background: linear-gradient(#fff, var(--color-bg));
+  box-shadow: 0 -12px 32px #0b1b3f38;
+}
+
+.sheet,
+.footer {
+  --footer-offset: max(28px, env(safe-area-inset-bottom));
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  margin-top: -1px;
+}
+
+.breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.totals {
+  display: flex;
+  gap: 1px;
+}
+
+.totals > div {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 8px;
+  background: #0f3e8414;
+  color: #0f3e84;
+}
+
+.totals > :first-child {
+  border-radius: 16px 0 0 16px;
+}
+
+.totals > :last-child {
+  border-radius: 0 16px 16px 0;
+}
+
+.totals > .activeTotal {
+  flex: 0 0 144px;
+  background: #0f3e84;
+  color: #fff;
+}
+
+.totals dt {
+  font-size: 12px;
+  line-height: 14px;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+.totals dd {
+  margin-top: 4px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 29px;
+}
+
+.costs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.costs > div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: #f4f5f7;
+}
+
+.costs dt {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #1e1e1eb3;
+  font-size: 15px;
+  line-height: 18px;
+}
+
+.costs dd {
+  font-size: 22px;
+  line-height: 26px;
+}
+
+.empty {
+  padding: 32px 16px;
+  color: var(--color-text-muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+.footer {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  padding: 16px var(--page-gutter) var(--footer-offset);
+  background: #fff;
+  box-shadow: 0 -4px 20px #0b1b3f1f;
+}
+
+.done {
+  width: 100%;
+  height: 55px;
+  border-radius: 32px;
+  background: var(--color-navy);
+  color: #fff;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+/* Option B: liquid glass */
+[data-variant='b'] .proforma {
+  text-shadow: 0 1px 3px rgb(6 20 62 / 0.5);
+}
+
+[data-variant='b'] .costs img {
+  filter: brightness(0) invert(1);
+}
+
+[data-variant='b'] .divider {
+  /* Nearly transparent asset; the shadows stack it to a visible strength. */
+  filter: brightness(0) invert(1) drop-shadow(0 0 0 #fff) drop-shadow(0 0 0 #fff);
+}
+
+[data-variant='b'] .totals > div {
+  background: var(--glass-inner);
+  color: #fff;
+}
+
+[data-variant='b'] .totals > .activeTotal {
+  background: #fff;
+  color: #0f3e84;
+}
+
+[data-variant='b'] .costs > div {
+  background: var(--glass-inner);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22);
+}
+
+[data-variant='b'] .costs dt,
+[data-variant='b'] .empty {
+  color: var(--glass-muted);
+}
+
+[data-variant='b'] .footer {
+  position: fixed;
+}
+
+[data-variant='b'] .done {
+  background: #fff;
+  color: var(--color-navy);
+  font-weight: 510;
+}

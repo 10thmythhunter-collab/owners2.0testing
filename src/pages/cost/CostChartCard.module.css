@@ -1,0 +1,202 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin: 32px calc(var(--page-gutter) - 2px) 0;
+  padding: 24px;
+  border-radius: 16px;
+  background: #ffffff1a;
+  backdrop-filter: blur(20px);
+  color: #fff;
+  text-shadow: 0 1px 4px rgb(12 42 96 / 0.35);
+}
+
+.top,
+.forecast {
+  display: flex;
+  justify-content: space-between;
+}
+
+.label {
+  color: #ffffff99;
+  font-size: 14px;
+  line-height: 16px;
+}
+
+.total {
+  margin: 8px 0;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 67px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.perHour {
+  color: #ffffff99;
+  font-size: 16px;
+  line-height: 16px;
+}
+
+.perHour strong {
+  color: #fff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.compare {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ffffff29;
+}
+
+.chart {
+  /* Sideways drags move along the bars; vertical ones still scroll the page. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.plot {
+  position: relative;
+  height: 160px;
+}
+
+.gridline {
+  position: absolute;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  height: 13px;
+  color: #ffffff80;
+  font-size: 11px;
+}
+
+.gridline span {
+  width: 40px;
+}
+
+.gridline img {
+  flex: 1;
+  min-width: 0;
+  height: 1px;
+}
+
+.bars,
+.baseBars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.bars {
+  position: absolute;
+  inset: 0;
+}
+
+.bars i,
+.baseBars i {
+  flex: 0 1 8px;
+  max-width: 2.46%;
+  border-radius: 2px;
+}
+
+.bars i {
+  border-radius: 2px 2px 1px 1px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(#ffffff8c, #ffffff4d);
+  transform-origin: bottom;
+}
+
+/* White fill that rises through the bar under the pointer or finger. */
+.bars i::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bars .filled::before {
+  transform: scaleY(1);
+}
+
+.baseBars {
+  margin-top: 3px;
+}
+
+.baseBars i {
+  height: 36px;
+  background: #fff;
+  transform-origin: top;
+}
+
+/* Both rows start where they meet: the pale bars grow up, the white ones grow down. */
+@media (prefers-reduced-motion: no-preference) {
+  .bars i,
+  .baseBars i {
+    animation: bar-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    /* Starts once the card has faded in; matches INTRO_DELAY_MS in useAnimatedNumber.ts. */
+    animation-delay: calc(450ms + var(--bar) * 24ms);
+  }
+}
+
+@keyframes bar-in {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+}
+
+.hours {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  padding: 6px 6px 2px;
+  color: #ffffff80;
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.hours strong {
+  color: #fff;
+  font-weight: 510;
+}
+
+.forecast {
+  align-items: center;
+}
+
+.forecast h2 {
+  color: #f9f9fb;
+  font-size: 14px;
+  font-weight: 590;
+  line-height: 24px;
+}
+
+.forecast p {
+  color: #f8f8fbcc;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.forecast > strong {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+}
+
+/* Option B: liquid glass */
+[data-variant='b'] .card {
+  border-radius: 20px;
+}

@@ -2,6 +2,7 @@ import aircraftImage from '../../assets/aircraft-hero.png'
 import arrowRightIcon from '../../assets/arrow-right.svg'
 import cessnaLogo from '../../assets/cessna-logo.svg'
 import chevronDownIcon from '../../assets/chevron-down.svg'
+import chevronRightIcon from '../../assets/chevron-right-small.svg'
 import dividerHero from '../../assets/divider-hero.svg'
 import dividerLogo from '../../assets/divider-logo.svg'
 import flagUs from '../../assets/flag-us.png'
@@ -9,9 +10,9 @@ import planeShadow from '../../assets/plane-shadow-hero.svg'
 import wavesIcon from '../../assets/waves.svg'
 import styles from './AircraftHero.module.css'
 
-export function AircraftHero() {
+export function AircraftHero({ onOpenCost }: { onOpenCost: () => void }) {
   return (
-    <section className={styles.hero} data-surface="hero">
+    <section className={styles.hero} data-surface="hero" data-enter="1">
       <div className={styles.body}>
         <div className={styles.header}>
           <img src={cessnaLogo} alt="Cessna" />
@@ -44,18 +45,24 @@ export function AircraftHero() {
           <img className={styles.aircraftShadow} src={planeShadow} alt="" />
         </div>
 
-        <dl className={styles.prices}>
-          <div>
-            <dt>Estimated value</dt>
-            <dd className={styles.value}>$14.2M</dd>
-          </div>
-          <div className={styles.cost}>
-            <dt>Cost to run</dt>
-            <dd>
+        <div className={styles.prices}>
+          <button type="button" className={styles.price}>
+            <span className={styles.priceLabel}>
+              Estimated value
+              <img src={chevronRightIcon} alt="" />
+            </span>
+            <strong>$14.2M</strong>
+          </button>
+          <button type="button" className={styles.price} onClick={onOpenCost}>
+            <span className={styles.priceLabel}>
+              Cost to run
+              <img src={chevronRightIcon} alt="" />
+            </span>
+            <span className={styles.perYear}>
               <strong>$3.7M</strong> / year
-            </dd>
-          </div>
-        </dl>
+            </span>
+          </button>
+        </div>
       </div>
 
       <button type="button" className={styles.signals}>

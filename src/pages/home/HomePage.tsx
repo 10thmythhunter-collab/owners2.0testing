@@ -1,29 +1,28 @@
-import { SkyBackground } from '../../components/SkyBackground'
 import { VariantSwitch } from '../../components/VariantSwitch'
-import type { Variant } from '../../variant'
+import { SHOW_VARIANT_SWITCH, type Variant } from '../../variant'
 import { AircraftHero } from './AircraftHero'
 import { AircraftSheet } from './AircraftSheet'
 import { BottomNav } from './BottomNav'
 import { MarketCard } from './MarketCard'
 import { QuickActions } from './QuickActions'
-import { StatusBar } from './StatusBar'
-import styles from './HomePage.module.css'
 
-type Props = { variant: Variant; onVariantChange: (variant: Variant) => void }
+type Props = {
+  variant: Variant
+  onVariantChange: (variant: Variant) => void
+  onOpenCost: () => void
+}
 
-export function HomePage({ variant, onVariantChange }: Props) {
+export function HomePage({ variant, onVariantChange, onOpenCost }: Props) {
   return (
-    <div className={styles.page} data-variant={variant}>
-      <SkyBackground />
-      <StatusBar />
-      <VariantSwitch value={variant} onChange={onVariantChange} />
+    <>
+      {SHOW_VARIANT_SWITCH && <VariantSwitch value={variant} onChange={onVariantChange} />}
       <main>
-        <AircraftHero />
+        <AircraftHero onOpenCost={onOpenCost} />
         <QuickActions />
         <MarketCard />
         <AircraftSheet />
       </main>
       <BottomNav variant={variant} />
-    </div>
+    </>
   )
 }

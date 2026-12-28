@@ -11,6 +11,50 @@
   background: linear-gradient(#2f6fc2, #3f82d3 50%, #50a2f0);
 }
 
+.scene {
+  height: 100%;
+}
+
+.scene[data-intro='waiting'] {
+  opacity: 0;
+}
+
+/* The sun sits in the top left corner: it fades in first, then the visible
+   circle around it grows so the rays reach out across the sky. */
+.scene[data-intro='playing'] {
+  mask: radial-gradient(
+    circle at 0 0,
+    #000 var(--sun-reach),
+    transparent calc(var(--sun-reach) + 45%)
+  );
+  animation: sun-in 3s 400ms both;
+}
+
+@property --sun-reach {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+
+@keyframes sun-in {
+  from {
+    --sun-reach: -32%;
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+
+  40% {
+    --sun-reach: -22%;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+  }
+
+  to {
+    --sun-reach: 100%;
+    opacity: 1;
+  }
+}
+
 .sky::before,
 .sky::after {
   content: '';

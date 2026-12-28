@@ -7,7 +7,7 @@ import styles from './MarketCard.module.css'
 
 export function MarketCard() {
   return (
-    <section className={styles.card} data-surface="card">
+    <section className={styles.card} data-surface="card" data-enter="3">
       <h2 className={styles.title}>Citation VII on market</h2>
 
       <div className={styles.body}>
