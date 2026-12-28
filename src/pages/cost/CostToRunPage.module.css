@@ -62,12 +62,21 @@
   margin: 16px var(--page-gutter) 0;
   padding: 16px;
   border-radius: 24px;
-  color: var(--color-navy);
+  color: #fff;
+  text-shadow: 0 1px 4px rgb(12 42 96 / 0.35);
   text-align: left;
 }
 
-.proforma > img {
-  filter: brightness(0) invert(1);
+.proformaIcons {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  align-items: center;
+}
+
+/* White, with a soft shadow that separates the icons from the bright smoke. */
+.proformaIcons img {
+  filter: brightness(0) invert(1) drop-shadow(0 1px 3px rgb(8 20 80 / 0.5));
 }
 
 /* Stays on the clear half; the smoke covers the other one. */
@@ -219,10 +228,6 @@
 }
 
 /* Option B: liquid glass */
-[data-variant='b'] .proforma {
-  text-shadow: 0 1px 3px rgb(6 20 62 / 0.5);
-}
-
 [data-variant='b'] .costs img {
   filter: brightness(0) invert(1);
 }

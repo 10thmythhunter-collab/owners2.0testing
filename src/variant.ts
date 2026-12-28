@@ -1,10 +1,11 @@
 /** Design options: A is the original white cards, B is liquid glass. */
 export type Variant = 'a' | 'b'
 
-/** Shows the A/B switch on the home screen. While hidden, `?v=b` in the address still opens option B. */
-export const SHOW_VARIANT_SWITCH = false
+/** While false, the A/B switch is hidden and option A is always used, even with `?v=b` in the address. */
+export const SHOW_VARIANT_SWITCH: boolean = false
 
 export function getInitialVariant(): Variant {
+  if (!SHOW_VARIANT_SWITCH) return 'a'
   return new URLSearchParams(window.location.search).get('v') === 'b' ? 'b' : 'a'
 }
 

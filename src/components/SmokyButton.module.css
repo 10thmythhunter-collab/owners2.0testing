@@ -2,9 +2,9 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  /* The blue end only shows if WebGL is not available. */
-  background: linear-gradient(90deg, #fff 62%, #1f5fd0 85%);
-  box-shadow: 0 8px 24px rgb(8 26 69 / 0.24);
+  /* Same see-through pane as the chart card. */
+  background: #ffffff1a;
+  backdrop-filter: blur(20px);
 }
 
 .smoke {

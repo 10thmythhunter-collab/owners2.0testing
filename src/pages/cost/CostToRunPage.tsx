@@ -12,6 +12,7 @@ import subscriptionsIcon from '../../assets/cost-subscriptions.svg'
 import trainingIcon from '../../assets/cost-training.svg'
 import divider from '../../assets/divider-cost.svg'
 import dividerLogo from '../../assets/divider-logo.svg'
+import sparklesIcon from '../../assets/sparkles.svg'
 import { SegmentedTabs } from '../../components/SegmentedTabs'
 import { SmokyButton } from '../../components/SmokyButton'
 import { CostChartCard } from './CostChartCard'
@@ -65,7 +66,10 @@ export function CostToRunPage({ onBack }: { onBack: () => void }) {
             <strong>Use your manager’s proforma</strong>
             <span>Aira reads the one your already have and compress each line</span>
           </span>
-          <img src={chevronRightIcon} alt="" />
+          <span className={styles.proformaIcons}>
+            <img src={sparklesIcon} width="28" height="28" alt="" />
+            <img src={chevronRightIcon} alt="" />
+          </span>
         </SmokyButton>
 
         <section className={styles.sheet} data-surface="sheet" data-enter="4">

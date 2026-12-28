@@ -27,6 +27,11 @@ function hoursAt(bar: number) {
   return Math.round(FIRST_HOURS + ((LAST_HOURS - FIRST_HOURS) * bar) / (bars.length - 1))
 }
 
+/** Short tick on Android. Safari on iPhone has no vibration API, so nothing happens there. */
+function hapticTick() {
+  navigator.vibrate?.(10)
+}
+
 export function CostChartCard() {
   const [activeBar, setActiveBar] = useState<number | null>(null)
   const hours = hoursAt(activeBar ?? NOW_BAR)
@@ -36,8 +41,13 @@ export function CostChartCard() {
 
   function followPointer(event: PointerEvent<HTMLDivElement>) {
     const { left, width } = event.currentTarget.getBoundingClientRect()
-    const bar = Math.floor(((event.clientX - left) / width) * bars.length)
-    setActiveBar(Math.max(0, Math.min(bars.length - 1, bar)))
+    const position = Math.floor(((event.clientX - left) / width) * bars.length)
+    const bar = Math.max(0, Math.min(bars.length - 1, position))
+    // Only while sliding, so a touch that starts a page scroll stays silent.
+    if (event.type === 'pointermove' && event.pointerType === 'touch' && bar !== activeBar) {
+      hapticTick()
+    }
+    setActiveBar(bar)
   }
 
   return (
