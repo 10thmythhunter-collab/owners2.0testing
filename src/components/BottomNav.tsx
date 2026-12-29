@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import homeIcon from '../../assets/tab-home.svg'
-import listingIcon from '../../assets/tab-listing.svg'
-import notificationLightIcon from '../../assets/tab-notification-light.svg'
-import notificationIcon from '../../assets/tab-notification.svg'
-import profileIcon from '../../assets/tab-profile.svg'
-import { AiOrb } from '../../components/AiOrb'
-import type { Variant } from '../../variant'
+import homeIcon from '../assets/tab-home.svg'
+import listingIcon from '../assets/tab-listing.svg'
+import notificationLightIcon from '../assets/tab-notification-light.svg'
+import notificationIcon from '../assets/tab-notification.svg'
+import profileIcon from '../assets/tab-profile.svg'
+import { AiOrb } from './AiOrb'
+import type { Variant } from '../variant'
 import styles from './BottomNav.module.css'
 
 const tabs = [
@@ -15,8 +15,20 @@ const tabs = [
   { label: 'Profile', icon: profileIcon },
 ]
 
-export function BottomNav({ variant, onOpenAira }: { variant: Variant; onOpenAira: () => void }) {
+type Props = {
+  variant: Variant
+  /** Needed on screens other than home, where the "Home" tab leads back to it. */
+  onOpenHome?: () => void
+  onOpenAira: () => void
+}
+
+export function BottomNav({ variant, onOpenHome, onOpenAira }: Props) {
   const [activeTab, setActiveTab] = useState('Home')
+
+  function choose(label: string) {
+    setActiveTab(label)
+    if (label === 'Home') onOpenHome?.()
+  }
 
   return (
     <div className={styles.dock}>
@@ -27,7 +39,7 @@ export function BottomNav({ variant, onOpenAira }: { variant: Variant; onOpenAir
             type="button"
             className={styles.tab}
             aria-current={label === activeTab ? 'page' : undefined}
-            onClick={() => setActiveTab(label)}
+            onClick={() => choose(label)}
           >
             <span className={styles.icon}>
               <img className={className} src={(variant === 'b' && iconOnGlass) || icon} alt="" />

@@ -4,6 +4,10 @@ import calendarIcon from '../../assets/calendar.svg'
 import cessnaLogo from '../../assets/cessna-logo-large.svg'
 import chevronRightIcon from '../../assets/chevron-right-large.svg'
 import clockIcon from '../../assets/clock.svg'
+import engineIcon from '../../assets/cost-engine.svg'
+import landingIcon from '../../assets/cost-landing.svg'
+import maintenanceIcon from '../../assets/cost-maintenance.svg'
+import fuelIcon from '../../assets/cost-fuel.svg'
 import crewIcon from '../../assets/cost-crew.svg'
 import hangarIcon from '../../assets/cost-hangar.svg'
 import insuranceIcon from '../../assets/cost-insurance.svg'
@@ -13,9 +17,14 @@ import trainingIcon from '../../assets/cost-training.svg'
 import divider from '../../assets/divider-cost.svg'
 import dividerLogo from '../../assets/divider-logo.svg'
 import sparklesIcon from '../../assets/sparkles.svg'
+import { BottomNav } from '../../components/BottomNav'
 import { SegmentedTabs } from '../../components/SegmentedTabs'
 import { SmokyButton } from '../../components/SmokyButton'
+import type { Variant } from '../../variant'
+import { CompareModal } from './CompareModal'
 import { CostChartCard } from './CostChartCard'
+import { ProformaCard } from './ProformaCard'
+import { ProformaModal } from './ProformaModal'
 import styles from './CostToRunPage.module.css'
 
 type TabId = 'fixed' | 'hourly'
@@ -39,8 +48,34 @@ const fixedCosts = [
   { label: 'Subscriptions and connectivity', amount: '$72,000', icon: subscriptionsIcon },
 ]
 
-export function CostToRunPage({ onBack }: { onBack: () => void }) {
+const hourlyCosts = [
+  { label: 'Fuel', amount: '$3,080', icon: fuelIcon },
+  { label: 'Maintenance', amount: '$1,640', icon: maintenanceIcon },
+  { label: 'Engine and APU programs', amount: '$1,060', icon: engineIcon },
+  { label: 'Landing and trip costs', amount: '$620', icon: landingIcon },
+]
+
+type Props = {
+  variant: Variant
+  hasProforma: boolean
+  onProformaAdded: () => void
+  onOpenProforma: () => void
+  onOpenAira: () => void
+  onBack: () => void
+}
+
+export function CostToRunPage({
+  variant,
+  hasProforma,
+  onProformaAdded,
+  onOpenProforma,
+  onOpenAira,
+  onBack,
+}: Props) {
   const [activeTab, setActiveTab] = useState<TabId>('fixed')
+  const [modal, setModal] = useState<'compare' | 'proforma' | null>(null)
+  const closeModal = () => setModal(null)
+  const costs = activeTab === 'fixed' ? fixedCosts : hourlyCosts
 
   return (
     <>
@@ -59,18 +94,22 @@ export function CostToRunPage({ onBack }: { onBack: () => void }) {
       </header>
 
       <main>
-        <CostChartCard />
+        <CostChartCard onCompare={() => setModal('compare')} />
 
-        <SmokyButton className={styles.proforma} data-surface="card" data-enter="3">
-          <span className={styles.proformaText}>
-            <strong>Use your manager’s proforma</strong>
-            <span>Aira reads the one your already have and compress each line</span>
-          </span>
-          <span className={styles.proformaIcons}>
-            <img src={sparklesIcon} width="28" height="28" alt="" />
-            <img src={chevronRightIcon} alt="" />
-          </span>
-        </SmokyButton>
+        {hasProforma ? (
+          <ProformaCard onOpen={onOpenProforma} />
+        ) : (
+          <SmokyButton className={styles.proforma} data-surface="card" data-enter="3" onClick={() => setModal('proforma')}>
+            <span className={styles.proformaText}>
+              <strong>Use your manager’s proforma</strong>
+              <span>Aira reads the one your already have and compress each line</span>
+            </span>
+            <span className={styles.proformaIcons}>
+              <img src={sparklesIcon} width="28" height="28" alt="" />
+              <img src={chevronRightIcon} alt="" />
+            </span>
+          </SmokyButton>
+        )}
 
         <section className={styles.sheet} data-surface="sheet" data-enter="4">
           <SegmentedTabs tabs={tabs} active={activeTab} onChange={setActiveTab} />
@@ -86,31 +125,28 @@ export function CostToRunPage({ onBack }: { onBack: () => void }) {
               ))}
             </dl>
 
-            {activeTab === 'fixed' ? (
-              <dl className={styles.costs}>
-                {fixedCosts.map(({ label, amount, icon }) => (
-                  <div key={label}>
-                    <dt>
-                      <img src={icon} alt="" />
-                      {label}
-                    </dt>
-                    <dd>{amount}</dd>
-                  </div>
-                ))}
-              </dl>
-            ) : (
-              // The design only covers the "Fixed" tab so far.
-              <p className={styles.empty}>Per hour breakdown is coming soon.</p>
-            )}
+            <dl className={styles.costs}>
+              {costs.map(({ label, amount, icon }) => (
+                <div key={label}>
+                  <dt>
+                    <img src={icon} alt="" />
+                    {label}
+                  </dt>
+                  <dd>
+                    {amount}
+                    {activeTab === 'hourly' && <span> an hour</span>}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
       </main>
 
-      <div className={styles.footer} data-surface="footer" data-enter="4">
-        <button type="button" className={styles.done} onClick={onBack}>
-          Done
-        </button>
-      </div>
+      <BottomNav variant={variant} onOpenHome={onBack} onOpenAira={onOpenAira} />
+
+      {modal === 'compare' && <CompareModal onClose={closeModal} />}
+      {modal === 'proforma' && <ProformaModal onClose={closeModal} onContinue={onProformaAdded} />}
     </>
   )
 }

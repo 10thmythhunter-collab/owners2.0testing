@@ -10,9 +10,9 @@
 }
 
 .title {
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 590;
-  line-height: 24px;
+  line-height: 25px;
 }
 
 .body {
@@ -54,8 +54,8 @@
 
 .donutLabel span {
   color: var(--color-text-muted);
-  font-size: 11px;
-  line-height: 14px;
+  font-size: 12px;
+  line-height: 15px;
 }
 
 .donutLabel strong {
@@ -74,8 +74,8 @@
 .legend dt,
 .stats dt {
   color: var(--color-text-muted);
-  font-size: 13px;
-  line-height: 16px;
+  font-size: 14px;
+  line-height: 18px;
   white-space: nowrap;
 }
 
@@ -113,7 +113,7 @@
 .stats > div {
   flex: 1;
   min-width: 0;
-  padding: 16px;
+  padding: 16px 12px;
   border-radius: 16px;
   background: #16306a0a;
 }
@@ -124,6 +124,30 @@
   font-weight: 590;
   line-height: 32px;
   letter-spacing: -0.02em;
+}
+
+@media (max-width: 374px) {
+  .body {
+    gap: 20px;
+  }
+
+  .legend dt,
+  .stats dt {
+    font-size: 13px;
+  }
+}
+
+/* The longer label takes two lines here; the values stay level with each other. */
+@media (max-width: 359px) {
+  .stats > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .stats dt {
+    white-space: normal;
+  }
 }
 
 /* Option B: liquid glass */

@@ -25,6 +25,7 @@
   padding: 16px;
   border-radius: 16px;
   background: var(--color-surface);
+  gap: 8px;
 }
 
 .identity {
@@ -33,27 +34,26 @@
   flex-direction: column;
   gap: 3px;
   align-items: flex-start;
-  height: 66px;
 }
 
 .identity h3 {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 400;
   line-height: 22px;
 }
 
 .identity p {
-  font-size: 12px;
-  font-weight: 274;
-  line-height: 16px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
 }
 
 .badge {
   padding: 3px 8px;
   border-radius: 999px;
   background: #e2e5eb;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 13px;
+  line-height: 17px;
   white-space: nowrap;
 }
 

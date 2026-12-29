@@ -21,9 +21,9 @@
   align-items: center;
   border-radius: 12px;
   color: #16306ab3;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 510;
-  line-height: 16px;
+  line-height: 17px;
 }
 
 .icon {
@@ -57,15 +57,15 @@
   align-items: center;
   margin-bottom: 4px;
   color: var(--color-navy);
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 590;
   line-height: 24px;
 }
 
 .note {
   color: #1e1e1e66;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 15px;
+  line-height: 20px;
 }
 
 /* Option B: liquid glass */

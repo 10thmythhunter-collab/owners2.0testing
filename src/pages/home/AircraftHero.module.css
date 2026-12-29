@@ -45,7 +45,7 @@
   flex-direction: column;
   justify-content: space-between;
   min-width: 0;
-  height: 43px;
+  height: 48px;
 }
 
 .identity h1 {
@@ -65,9 +65,9 @@
 
 .registration {
   color: #f3f3f3cc;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 14px;
+  line-height: 17px;
 }
 
 .divider {
@@ -82,19 +82,19 @@
   align-items: center;
   width: 100%;
   font-weight: 400;
-  line-height: 17px;
+  line-height: 18px;
   white-space: nowrap;
 }
 
 .airportCode {
   margin-right: 3px;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .airportName {
   overflow: hidden;
   color: #f3f3f3cc;
-  font-size: 12px;
+  font-size: 14px;
   text-overflow: ellipsis;
 }
 
@@ -154,9 +154,9 @@
 
 .price strong {
   color: #fff;
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
-  line-height: 28px;
+  line-height: 30px;
   letter-spacing: -0.02em;
 }
 
@@ -167,14 +167,14 @@
   justify-content: space-between;
   width: 100%;
   color: #ffffff99;
-  font-size: 13px;
-  line-height: 16px;
+  font-size: 14px;
+  line-height: 18px;
 }
 
 .perYear {
   color: #ffffff99;
-  font-size: 13px;
-  line-height: 28px;
+  font-size: 14px;
+  line-height: 30px;
 }
 
 .signals {
@@ -188,7 +188,7 @@
   background: linear-gradient(#ffffff2e, #ffffff2e), rgb(12 42 96 / 0.28);
   backdrop-filter: blur(24px);
   font-family: var(--font-nav);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 20px;
 }
 
@@ -204,6 +204,29 @@
 
 .arrow {
   margin-left: auto;
+}
+
+/* Two price cards side by side leave little room on narrow phones. */
+@media (max-width: 374px) {
+  .price {
+    padding: 12px 10px;
+  }
+
+  .airportName,
+  .priceLabel,
+  .perYear {
+    font-size: 13px;
+  }
+
+  .price strong {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 359px) {
+  .prices {
+    padding: 0;
+  }
 }
 
 /* Option B: liquid glass. The whole card is one pane, so its parts drop their own blur. */

@@ -1,12 +1,21 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 
-export type Route = 'home' | 'cost-to-run' | 'aira'
+export type Route = 'home' | 'cost-to-run' | 'proforma' | 'aira'
 
-let homeScroll = 0
+/* Where "back" leads when a screen was opened directly from a link. */
+const PARENT: Record<Route, Route> = {
+  home: 'home',
+  'cost-to-run': 'home',
+  proforma: 'cost-to-run',
+  aira: 'home',
+}
+
+/* Scroll position of the screens underneath the current one. */
+const savedScroll: Partial<Record<Route, number>> = {}
 
 function readRoute(): Route {
   const screen = new URLSearchParams(window.location.search).get('screen')
-  return screen === 'cost-to-run' || screen === 'aira' ? screen : 'home'
+  return screen && Object.hasOwn(PARENT, screen) ? (screen as Route) : 'home'
 }
 
 function urlFor(route: Route) {
@@ -39,24 +48,25 @@ export function useRoute() {
     return () => window.removeEventListener('popstate', sync)
   }, [])
 
-  // A new screen opens at the top; home returns to where it was left.
-  useLayoutEffect(() => setScroll(route === 'home' ? homeScroll : 0), [route])
+  // A new screen opens at the top; going back returns to where that screen was left.
+  useLayoutEffect(() => setScroll(savedScroll[route] ?? 0), [route])
 
   function open(next: Route) {
-    homeScroll = getScroll()
+    savedScroll[route] = getScroll()
+    delete savedScroll[next]
     window.history.pushState({ fromApp: true }, '', urlFor(next))
     setRoute(next)
   }
 
-  function goHome() {
+  function goBack() {
     if (window.history.state?.fromApp) {
       window.history.back()
       return
     }
     // Opened directly from a link, so there is no earlier screen to go back to.
-    window.history.replaceState(null, '', urlFor('home'))
-    setRoute('home')
+    window.history.replaceState(null, '', urlFor(PARENT[route]))
+    setRoute(PARENT[route])
   }
 
-  return { route, open, goHome }
+  return { route, open, goBack }
 }

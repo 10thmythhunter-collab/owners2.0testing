@@ -1,0 +1,305 @@
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.address,
+.option,
+.benchmark {
+  padding: 16px;
+  border-radius: 16px;
+  background: #f4f5f7;
+  color: var(--color-navy);
+}
+
+.address {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.address > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.address p {
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.address strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #16306a0f;
+}
+
+.copy:active {
+  background: #16306a29;
+}
+
+/* Animates to the height of its content. */
+.reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.reveal[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.reveal > div {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* The space next to the content opens and closes together with it. */
+.options > .reveal:not([data-open]) {
+  margin-bottom: -16px;
+}
+
+.option > .reveal[data-open] {
+  margin-top: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    transition:
+      grid-template-rows 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      margin 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease-out;
+  }
+
+  /* Swapping the empty zone for the chosen file, and back. */
+  .upload,
+  .file {
+    animation: zone-in 280ms ease-out;
+  }
+}
+
+@keyframes zone-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+
+.method {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+/* The real inputs stay reachable for the keyboard and screen readers. */
+.method input,
+.upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.option:has(> .method input:focus-visible),
+.upload:focus-within {
+  outline: 2px solid #4b83e6;
+  outline-offset: 2px;
+}
+
+/* Inside the edge, because the zone's wrapper clips what is outside it. */
+.upload:focus-within {
+  outline-offset: -2px;
+}
+
+.method strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: 590;
+  line-height: 24px;
+}
+
+.method span span {
+  display: block;
+  color: #16306acc;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.upload {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  padding: 20px 16px;
+  border: 1.5px dashed #16306a59;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 510;
+  line-height: 18px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.file {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid #16306a1f;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.file > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.file strong {
+  display: block;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 510;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file p {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-top: 2px;
+  color: #16306ab3;
+  font-size: 13px;
+  line-height: 16px;
+}
+
+/* 44px tap area; the negative margin keeps the icon where the design has it. */
+.file button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -10px;
+}
+
+.benchmark {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.benchmark > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.benchmark strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 590;
+  line-height: 24px;
+}
+
+.benchmark span span {
+  display: block;
+  color: #16306acc;
+  font-size: 13px;
+  line-height: 17px;
+}
+
+.benchmark input {
+  flex: none;
+  width: 51px;
+  height: 31px;
+  margin: 0;
+  padding: 2px;
+  border-radius: 16px;
+  background: #16306a29;
+  appearance: none;
+  cursor: pointer;
+  transition: background 200ms;
+}
+
+.benchmark input::before {
+  content: '';
+  display: block;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 8px #00000026, 0 3px 1px #0000000f;
+  transition: translate 200ms;
+}
+
+.benchmark input:checked {
+  background: var(--color-navy);
+}
+
+.benchmark input:checked::before {
+  translate: 20px;
+}
+
+.benchmark input:focus-visible {
+  outline: 2px solid #4b83e6;
+  outline-offset: 2px;
+}
+
+.privacy {
+  margin: 20px 0;
+  color: #16306ab3;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.submit {
+  width: 100%;
+  height: 55px;
+  border-radius: 32px;
+  background: var(--color-navy);
+  color: #fff;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.submit:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (max-width: 374px) {
+  .address strong {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 359px) {
+  .address strong {
+    font-size: 15px;
+    letter-spacing: -0.02em;
+  }
+}

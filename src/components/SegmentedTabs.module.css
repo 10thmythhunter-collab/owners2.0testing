@@ -1,7 +1,7 @@
 .tabs {
   display: flex;
   gap: 8px;
-  height: 40px;
+  height: 44px;
   padding: 4px 8px;
   border-radius: 16px;
   background: #e3e5ee;
@@ -15,8 +15,8 @@
   justify-content: center;
   border-radius: 12px;
   color: #6b7280;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 14px;
+  line-height: 18px;
 }
 
 .tab[aria-pressed='true'] {

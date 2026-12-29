@@ -101,18 +101,13 @@
   flex-direction: column;
   gap: 24px;
   margin-top: 40px;
-  /* Bottom space keeps the last row clear of the fixed footer. */
-  padding: 23px calc(var(--page-gutter) - 1px) calc(95px + var(--footer-offset));
+  /* Bottom space keeps the last row clear of the fixed navigation. */
+  padding: 23px calc(var(--page-gutter) - 1px) calc(80px + var(--nav-offset));
   border: 1px solid #fff;
   border-bottom: 0;
   border-radius: 32px 32px 0 0;
   background: linear-gradient(#fff, var(--color-bg));
   box-shadow: 0 -12px 32px #0b1b3f38;
-}
-
-.sheet,
-.footer {
-  --footer-offset: max(28px, env(safe-area-inset-bottom));
 }
 
 .divider {
@@ -141,6 +136,7 @@
 }
 
 .totals > :first-child {
+  flex: 0 0 144px;
   border-radius: 16px 0 0 16px;
 }
 
@@ -149,7 +145,6 @@
 }
 
 .totals > .activeTotal {
-  flex: 0 0 144px;
   background: #0f3e84;
   color: #fff;
 }
@@ -197,34 +192,12 @@
 .costs dd {
   font-size: 22px;
   line-height: 26px;
+  white-space: nowrap;
 }
 
-.empty {
-  padding: 32px 16px;
-  color: var(--color-text-muted);
+.costs dd span {
+  color: #1e1e1eb3;
   font-size: 15px;
-  text-align: center;
-}
-
-.footer {
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 1;
-  padding: 16px var(--page-gutter) var(--footer-offset);
-  background: #fff;
-  box-shadow: 0 -4px 20px #0b1b3f1f;
-}
-
-.done {
-  width: 100%;
-  height: 55px;
-  border-radius: 32px;
-  background: var(--color-navy);
-  color: #fff;
-  font-size: 16px;
-  line-height: 20px;
 }
 
 /* Option B: liquid glass */
@@ -253,16 +226,6 @@
 }
 
 [data-variant='b'] .costs dt,
-[data-variant='b'] .empty {
+[data-variant='b'] .costs dd span {
   color: var(--glass-muted);
-}
-
-[data-variant='b'] .footer {
-  position: fixed;
-}
-
-[data-variant='b'] .done {
-  background: #fff;
-  color: var(--color-navy);
-  font-weight: 510;
 }

@@ -1,0 +1,80 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  /* Close to the top on phones, so the card stays above the on-screen keyboard. */
+  padding: calc(40px + env(safe-area-inset-top)) var(--page-gutter) 24px;
+  background: #00000029;
+  backdrop-filter: blur(6px);
+}
+
+/* Same condition as DeviceFrame.module.css: the position from the design. */
+@media (min-width: 768px) and (min-height: 500px) {
+  .overlay {
+    padding-top: 165px;
+  }
+}
+
+/* After the media query above, so it wins there too. A card taller than the screen scrolls. */
+.centered {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: safe center;
+  padding-top: calc(24px + env(safe-area-inset-top));
+}
+
+.dialog {
+  position: relative;
+  padding: 64px 19px 16px;
+  border-radius: 32px;
+  outline: none;
+  background: var(--color-surface);
+  box-shadow: 0 8px 24px #0000001f;
+}
+
+.close {
+  position: absolute;
+  top: 8px;
+  right: 7px;
+  height: 44px;
+  padding: 0 12px;
+  font-size: 15px;
+}
+
+.title {
+  margin-bottom: 20px;
+  color: #000;
+  font-size: 30px;
+  font-weight: 510;
+  line-height: 36px;
+}
+
+@media (max-width: 359px) {
+  .title {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .overlay {
+    animation: overlay-in 250ms ease-out;
+  }
+
+  .dialog {
+    animation: dialog-in 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    translate: 0 32px;
+  }
+}

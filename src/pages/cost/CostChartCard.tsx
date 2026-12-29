@@ -2,6 +2,7 @@ import { useState, type CSSProperties, type PointerEvent } from 'react'
 import gridline from '../../assets/chart-gridline.svg'
 import compareIcon from '../../assets/compare.svg'
 import styles from './CostChartCard.module.css'
+import { NOW_HOURS, yearlyCost } from './costModel'
 import { useAnimatedNumber } from './useAnimatedNumber'
 
 const axis = ['$4.2M', '$3.9M', '$3.6M', '$3.3M', '$3M']
@@ -12,14 +13,8 @@ const bars = [
   114, 122, 131, 140, 150,
 ]
 
-/* Yearly cost = fixed costs (sum of the "Fixed" list) + cost of every hour flown.
-   At 380 hours this gives the $3.7M and $9,830 per flight hour from the design. */
-const FIXED_COST = 1_302_000
-const COST_PER_HOUR = 6_403.7
-
 const FIRST_HOURS = 300
 const LAST_HOURS = 450
-const NOW_HOURS = 380
 const NOW_BAR = 15
 
 function hoursAt(bar: number) {
@@ -32,10 +27,10 @@ function hapticTick() {
   navigator.vibrate?.(10)
 }
 
-export function CostChartCard() {
+export function CostChartCard({ onCompare }: { onCompare: () => void }) {
   const [activeBar, setActiveBar] = useState<number | null>(null)
   const hours = hoursAt(activeBar ?? NOW_BAR)
-  const cost = FIXED_COST + COST_PER_HOUR * hours
+  const cost = yearlyCost(hours)
   const shownCost = useAnimatedNumber(cost)
   const shownPerHour = useAnimatedNumber(cost / hours)
 
@@ -62,7 +57,7 @@ export function CostChartCard() {
             <strong>${Math.round(shownPerHour).toLocaleString('en-US')}</strong> Per flight hour
           </p>
         </div>
-        <button type="button" className={styles.compare} aria-label="Compare">
+        <button type="button" className={styles.compare} aria-label="Compare" onClick={onCompare}>
           <img src={compareIcon} alt="" />
         </button>
       </div>
