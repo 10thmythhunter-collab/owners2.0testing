@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { BottomNav } from './components/BottomNav'
 import { DeviceFrame } from './components/DeviceFrame'
 import { Screen } from './components/Screen'
 import { useRoute } from './navigation'
@@ -23,14 +24,12 @@ function App() {
       <Screen variant={variant}>
         {route === 'cost-to-run' ? (
           <CostToRunPage
-            variant={variant}
             hasProforma={hasProforma}
             onProformaAdded={() => {
               setHasProforma(true)
               open('proforma')
             }}
             onOpenProforma={() => open('proforma')}
-            onOpenAira={() => open('aira')}
             onBack={goBack}
           />
         ) : route === 'proforma' ? (
@@ -48,8 +47,11 @@ function App() {
             variant={variant}
             onVariantChange={changeVariant}
             onOpenCost={() => open('cost-to-run')}
-            onOpenAira={() => open('aira')}
           />
+        )}
+
+        {(route === 'home' || route === 'cost-to-run') && (
+          <BottomNav route={route} onOpenHome={goBack} onOpenAira={() => open('aira')} />
         )}
       </Screen>
     </DeviceFrame>

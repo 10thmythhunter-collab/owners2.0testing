@@ -17,10 +17,8 @@ import trainingIcon from '../../assets/cost-training.svg'
 import divider from '../../assets/divider-cost.svg'
 import dividerLogo from '../../assets/divider-logo.svg'
 import sparklesIcon from '../../assets/sparkles.svg'
-import { BottomNav } from '../../components/BottomNav'
 import { SegmentedTabs } from '../../components/SegmentedTabs'
 import { SmokyButton } from '../../components/SmokyButton'
-import type { Variant } from '../../variant'
 import { CompareModal } from './CompareModal'
 import { CostChartCard } from './CostChartCard'
 import { ProformaCard } from './ProformaCard'
@@ -56,22 +54,13 @@ const hourlyCosts = [
 ]
 
 type Props = {
-  variant: Variant
   hasProforma: boolean
   onProformaAdded: () => void
   onOpenProforma: () => void
-  onOpenAira: () => void
   onBack: () => void
 }
 
-export function CostToRunPage({
-  variant,
-  hasProforma,
-  onProformaAdded,
-  onOpenProforma,
-  onOpenAira,
-  onBack,
-}: Props) {
+export function CostToRunPage({ hasProforma, onProformaAdded, onOpenProforma, onBack }: Props) {
   const [activeTab, setActiveTab] = useState<TabId>('fixed')
   const [modal, setModal] = useState<'compare' | 'proforma' | null>(null)
   const closeModal = () => setModal(null)
@@ -142,8 +131,6 @@ export function CostToRunPage({
           </div>
         </section>
       </main>
-
-      <BottomNav variant={variant} onOpenHome={onBack} onOpenAira={onOpenAira} />
 
       {modal === 'compare' && <CompareModal onClose={closeModal} />}
       {modal === 'proforma' && <ProformaModal onClose={closeModal} onContinue={onProformaAdded} />}

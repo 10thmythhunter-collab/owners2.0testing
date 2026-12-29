@@ -12,6 +12,7 @@
 }
 
 .bar {
+  position: relative;
   display: flex;
   flex: 1;
   height: 64px;
@@ -23,39 +24,115 @@
   box-shadow: 0 8px 24px #081a4529;
 }
 
+/* The pill behind the selected tab. It slides over with a light spring, like the iOS tab bar. */
+.highlight {
+  --spring: linear(
+    0, 0.083, 0.258, 0.451, 0.625, 0.764, 0.866, 0.934, 0.977, 1.001, 1.012,
+    1.016, 1.015, 1.013, 1.01, 1.007, 1.004, 1.003, 1.001, 1.001, 1
+  );
+
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / var(--count));
+  translate: calc(var(--index) * 100%);
+}
+
+.highlight i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #0d215914;
+}
+
 .tab {
+  position: relative;
   display: flex;
   flex: 1 1 0;
-  flex-direction: column;
-  gap: 2px;
   align-items: center;
   justify-content: center;
   min-width: 0;
   border-radius: 999px;
-  font-family: var(--font-nav);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 13px;
 }
 
-.tab[aria-current='page'] {
-  background: #0d215914;
-  font-weight: 600;
+/* Gives way under the finger and springs back. */
+.icon,
+.orbButton {
+  scale: 1;
+}
+
+.tab:active .icon {
+  scale: 0.84;
+}
+
+.orbButton:active {
+  scale: 0.93;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .highlight {
+    transition: translate 650ms var(--spring);
+  }
+
+  .stretch {
+    animation: stretch 420ms ease-in-out;
+  }
+
+  .icon img {
+    transition: opacity 250ms;
+  }
+
+  .icon,
+  .orbButton {
+    transition: scale 450ms cubic-bezier(0.34, 1.8, 0.5, 1);
+  }
+
+  .tab:active .icon,
+  .orbButton:active {
+    transition: scale 120ms ease-out;
+  }
+}
+
+/* Longer and flatter on the way, round again on arrival. */
+@keyframes stretch {
+  30% {
+    transform: scale(1.16, 0.9);
+  }
+  70% {
+    transform: scale(0.97, 1.03);
+  }
 }
 
 .icon {
+  position: relative;
   display: grid;
   place-items: center;
   width: 24px;
   height: 24px;
 }
 
-/* Lighter than the others in the design. */
-.listingIcon {
+/* Icons are drawn dark; the ones that aren't selected fade to gray. */
+.icon img {
   opacity: 0.5;
 }
 
-/* The unread dot extends past the 24px icon box at the top right. */
+.tab[aria-current='page'] img {
+  opacity: 1;
+}
+
+.dot {
+  position: absolute;
+  top: 0;
+  left: 15px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff3b30;
+  box-shadow: 0 0 0 1.5px #fff;
+}
+
+/* This drawing is slightly larger than the 24px icon box. */
 .notificationIcon {
   place-self: end start;
 }
@@ -66,12 +143,12 @@
 }
 
 /* Option B: liquid glass */
-[data-variant='b'] .tab[aria-current='page'] {
+[data-variant='b'] .highlight i {
   background: rgb(255 255 255 / 0.2);
   box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.4);
 }
 
-[data-variant='b'] .icon img:not(.notificationIcon) {
+[data-variant='b'] .icon img {
   filter: brightness(0) invert(1);
 }
 
@@ -79,9 +156,5 @@
   .dock {
     gap: 6px;
     width: calc(100% - 16px);
-  }
-
-  .tab {
-    font-size: 10px;
   }
 }

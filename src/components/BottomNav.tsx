@@ -1,50 +1,69 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import homeIcon from '../assets/tab-home.svg'
 import listingIcon from '../assets/tab-listing.svg'
-import notificationLightIcon from '../assets/tab-notification-light.svg'
 import notificationIcon from '../assets/tab-notification.svg'
 import profileIcon from '../assets/tab-profile.svg'
 import { AiOrb } from './AiOrb'
-import type { Variant } from '../variant'
+import type { Route } from '../navigation'
 import styles from './BottomNav.module.css'
 
 const tabs = [
   { label: 'Home', icon: homeIcon },
-  { label: 'Listing', icon: listingIcon, className: styles.listingIcon },
-  { label: 'Notification', icon: notificationIcon, iconOnGlass: notificationLightIcon, className: styles.notificationIcon },
+  { label: 'Listing', icon: listingIcon },
+  { label: 'Notification', icon: notificationIcon, className: styles.notificationIcon, isUnread: true },
   { label: 'Profile', icon: profileIcon },
 ]
 
 type Props = {
-  variant: Variant
-  /** Needed on screens other than home, where the "Home" tab leads back to it. */
-  onOpenHome?: () => void
+  /** The screen above the dock. */
+  route: Route
+  onOpenHome: () => void
   onOpenAira: () => void
 }
 
-export function BottomNav({ variant, onOpenHome, onOpenAira }: Props) {
+/** Dock shared by the main screens. It stays in place while the screen above it changes. */
+export function BottomNav({ route, onOpenHome, onOpenAira }: Props) {
   const [activeTab, setActiveTab] = useState('Home')
+  const [hasMoved, setHasMoved] = useState(false)
+  const activeIndex = tabs.findIndex(({ label }) => label === activeTab)
+
+  // Every screen with the dock belongs to "Home" for now.
+  const [shownRoute, setShownRoute] = useState(route)
+  if (route !== shownRoute) {
+    setShownRoute(route)
+    setActiveTab('Home')
+  }
 
   function choose(label: string) {
+    if (label !== activeTab) setHasMoved(true)
     setActiveTab(label)
-    if (label === 'Home') onOpenHome?.()
+    if (label === 'Home' && route !== 'home') onOpenHome()
   }
 
   return (
     <div className={styles.dock}>
       <nav className={styles.bar} data-surface="bar" data-enter="4" aria-label="Main">
-        {tabs.map(({ label, icon, iconOnGlass, className }) => (
+        <span
+          className={styles.highlight}
+          style={{ '--index': activeIndex, '--count': tabs.length } as CSSProperties}
+          aria-hidden="true"
+        >
+          {/* A new key restarts the stretch each time the highlight sets off. */}
+          <i key={activeTab} className={hasMoved ? styles.stretch : undefined} />
+        </span>
+        {tabs.map(({ label, icon, className, isUnread }) => (
           <button
             key={label}
             type="button"
             className={styles.tab}
+            aria-label={isUnread ? `${label}, unread` : label}
             aria-current={label === activeTab ? 'page' : undefined}
             onClick={() => choose(label)}
           >
             <span className={styles.icon}>
-              <img className={className} src={(variant === 'b' && iconOnGlass) || icon} alt="" />
+              <img className={className} src={icon} alt="" />
+              {isUnread && <i className={styles.dot} />}
             </span>
-            {label}
           </button>
         ))}
       </nav>

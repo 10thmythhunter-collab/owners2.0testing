@@ -1,4 +1,3 @@
-import { BottomNav } from '../../components/BottomNav'
 import { VariantSwitch } from '../../components/VariantSwitch'
 import { SHOW_VARIANT_SWITCH, type Variant } from '../../variant'
 import { AircraftHero } from './AircraftHero'
@@ -11,10 +10,9 @@ type Props = {
   variant: Variant
   onVariantChange: (variant: Variant) => void
   onOpenCost: () => void
-  onOpenAira: () => void
 }
 
-export function HomePage({ variant, onVariantChange, onOpenCost, onOpenAira }: Props) {
+export function HomePage({ variant, onVariantChange, onOpenCost }: Props) {
   return (
     <>
       {SHOW_VARIANT_SWITCH && <VariantSwitch value={variant} onChange={onVariantChange} />}
@@ -25,7 +23,6 @@ export function HomePage({ variant, onVariantChange, onOpenCost, onOpenAira }: P
         <MarketCard />
         <AircraftSheet />
       </main>
-      <BottomNav variant={variant} onOpenAira={onOpenAira} />
     </>
   )
 }
