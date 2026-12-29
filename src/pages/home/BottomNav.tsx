@@ -1,16 +1,16 @@
 import { useState } from 'react'
 import homeIcon from '../../assets/tab-home.svg'
+import listingIcon from '../../assets/tab-listing.svg'
 import notificationLightIcon from '../../assets/tab-notification-light.svg'
 import notificationIcon from '../../assets/tab-notification.svg'
 import profileIcon from '../../assets/tab-profile.svg'
-import settingsIcon from '../../assets/tab-settings.svg'
 import { AiOrb } from '../../components/AiOrb'
 import type { Variant } from '../../variant'
 import styles from './BottomNav.module.css'
 
 const tabs = [
   { label: 'Home', icon: homeIcon },
-  { label: 'Settings', icon: settingsIcon },
+  { label: 'Listing', icon: listingIcon, className: styles.listingIcon },
   { label: 'Notification', icon: notificationIcon, iconOnGlass: notificationLightIcon, className: styles.notificationIcon },
   { label: 'Profile', icon: profileIcon },
 ]

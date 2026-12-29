@@ -1,0 +1,205 @@
+/*
+ * One 30-second loop. It opens with the glasses on the forehead, they drop onto the eyes
+ * and stay there; just before the loop ends they are pushed back up, ready to drop again.
+ */
+.glasses,
+.front,
+.templeLeft,
+.templeRight,
+.eyes,
+.cloud {
+  transform-box: fill-box;
+  animation-duration: 30s;
+  animation-iteration-count: infinite;
+}
+
+.glasses {
+  transform-origin: 50% 50%;
+  animation-name: glasses;
+}
+
+.eyes {
+  opacity: 0;
+  animation-name: eyes;
+}
+
+/*
+ * With the glasses on, the cloud looks left, then right. The lenses slide sideways while the
+ * temples stay hooked to the cloud, one getting shorter and the other longer, like a turning head.
+ */
+.front {
+  animation-name: look;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.templeLeft {
+  transform-origin: 0 50%;
+  animation-name: temple-left;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.templeRight {
+  transform-origin: 100% 50%;
+  animation-name: temple-right;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+/* The cloud gives a little under the glasses as they land. */
+.cloud {
+  transform-origin: 50% 100%;
+  animation-name: cloud;
+}
+
+@keyframes glasses {
+  0%,
+  2% {
+    transform: translateY(-150px) rotate(-9deg) scale(0.86);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.5);
+  }
+  3.6% {
+    transform: translateY(14px) rotate(2deg) scale(1.02);
+    animation-timing-function: ease-out;
+  }
+  4.5% {
+    transform: translateY(-7px) rotate(-1deg) scale(1);
+    animation-timing-function: ease-in-out;
+  }
+  5.4%,
+  96.5% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  98.5%,
+  100% {
+    transform: translateY(-150px) rotate(-9deg) scale(0.86);
+  }
+}
+
+@keyframes look {
+  0%,
+  7% {
+    transform: none;
+  }
+  8.6%,
+  11% {
+    transform: translateX(-30px);
+  }
+  13.2%,
+  15.6% {
+    transform: translateX(30px);
+  }
+  17.4%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes temple-left {
+  0%,
+  7% {
+    transform: none;
+  }
+  8.6%,
+  11% {
+    transform: scaleX(0.6);
+  }
+  13.2%,
+  15.6% {
+    transform: scaleX(1.4);
+  }
+  17.4%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes temple-right {
+  0%,
+  7% {
+    transform: none;
+  }
+  8.6%,
+  11% {
+    transform: scaleX(1.4);
+  }
+  13.2%,
+  15.6% {
+    transform: scaleX(0.6);
+  }
+  17.4%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes eyes {
+  0%,
+  2.6% {
+    opacity: 1;
+  }
+  3.4%,
+  96.8% {
+    opacity: 0;
+  }
+  97.8%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes cloud {
+  0%,
+  3.3% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  3.8% {
+    transform: scale(1.05, 0.93);
+    animation-timing-function: ease-in-out;
+  }
+  4.7% {
+    transform: scale(0.98, 1.03);
+    animation-timing-function: ease-in-out;
+  }
+  5.6%,
+  100% {
+    transform: none;
+  }
+}
+
+/* The sparkles twinkle out of step with each other. */
+.sparkle,
+.sparkleSmall {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+.sparkleSmall {
+  animation-delay: -1.6s;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.6) rotate(20deg);
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle,
+  .sparkleSmall,
+  .glasses,
+  .front,
+  .templeLeft,
+  .templeRight,
+  .eyes,
+  .cloud {
+    animation: none;
+  }
+}

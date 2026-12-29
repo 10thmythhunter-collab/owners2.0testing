@@ -50,6 +50,11 @@
   height: 24px;
 }
 
+/* Lighter than the others in the design. */
+.listingIcon {
+  opacity: 0.5;
+}
+
 /* The unread dot extends past the 24px icon box at the top right. */
 .notificationIcon {
   place-self: end start;

@@ -17,12 +17,15 @@ const GLASSES_FLIGHT = 0.55
 const HAT_AT = GLASSES_AT + GLASSES_FLIGHT + 0.5
 const HAT_FALL = 0.42
 const HAT_DROP_HEIGHT = 4.6
+/** Size on screen: at 1 the cloud fills the width of the canvas. */
+const SIZE = 0.75
 const INTRO_END = HAT_AT + HAT_FALL
 
 /* Shaking the phone hard throws the cap and glasses off. */
 const SHAKE_STRENGTH = 17 // m/s², well above walking or a firm tap
 const SHAKE_JOLTS = 4 // this many jolts in quick succession count as a shake
-const SHAKE_RETURN = 5 // seconds until the glasses come back
+const SHAKE_RETURN = 2 // seconds until the glasses come back
+const SHAKE_HAT_DELAY = 0.15 // the cap follows this long after the glasses are on
 const SHAKE_COOLDOWN = 30 // seconds before another shake counts
 
 /** While it spins the cloud leans to the right; it straightens up as the spin runs out. */
@@ -131,7 +134,7 @@ export function createCloudMascot(canvas: HTMLCanvasElement, { animate }: { anim
   const lookX = spring(60, 13) // turning to follow the phone's tilt: -1 left, 1 right
   const lookY = spring(60, 13) // -1 up, 1 down
   const squeeze = spring(170, 9) // being squeezed by a tap: 1 while held, bouncing back on release
-  const surprise = spring(220, 19) // the surprised face
+  const surprise = spring(220, 19, 1, 1) // the surprised face; it starts out surprised by its own spinning
   const springs = [squeeze, surprise, lookX, lookY, pop, spin, lean, squash, dip, push, nod, sway, glassesPress, glassesTilt, hatHop, hatTilt, hatPitch]
 
   let glassesOn = false
@@ -199,7 +202,7 @@ export function createCloudMascot(canvas: HTMLCanvasElement, { animate }: { anim
     isShakenOff = true
     glassesOn = hatOn = false
     glassesAt = time + SHAKE_RETURN
-    hatAt = glassesAt + GLASSES_FLIGHT + 0.5
+    hatAt = glassesAt + GLASSES_FLIGHT + SHAKE_HAT_DELAY
 
     const [lostGlasses, lostHat] = shakenOff
     lostGlasses.velocity.set(random(1.6, 2.4), random(2.6, 3.4), random(1.5, 2.5))
@@ -216,7 +219,8 @@ export function createCloudMascot(canvas: HTMLCanvasElement, { animate }: { anim
   }
 
   let pressed = false
-  let surprisedUntil = 0
+  let surprisedUntil = Infinity
+  let spinning = true
 
   /** A tap squeezes the cloud: it crumples, vapor is pressed out of it and it looks surprised. */
   function press() {
@@ -265,6 +269,11 @@ export function createCloudMascot(canvas: HTMLCanvasElement, { animate }: { anim
     }
     for (const s of springs) stepSpring(s, dt)
 
+    // The spin has run out: the surprise gives way to a smile.
+    if (spinning && Math.abs(spin.x) < 0.08 && Math.abs(spin.v) < 0.7) {
+      spinning = false
+      surprisedUntil = time
+    }
     if (!pressed && time > surprisedUntil) surprise.target = 0
     vapor.update(dt)
   }
@@ -339,6 +348,7 @@ export function createCloudMascot(canvas: HTMLCanvasElement, { animate }: { anim
     const distance = Math.max(2.25 / (halfFov * camera.aspect), 1.75 / halfFov) + 1
     camera.position.set(0, 0.25, distance)
     camera.lookAt(0, 0.25, 0)
+    camera.zoom = SIZE
     camera.updateProjectionMatrix()
     if (!animate) renderer.render(scene, camera)
   }
@@ -438,6 +448,7 @@ export function createCloudMascot(canvas: HTMLCanvasElement, { animate }: { anim
     pop.x = 1
     spin.x = 0
     lean.x = lean.target = 0
+    surprise.x = surprise.target = 0
     glassesOn = hatOn = true
     pose()
   }

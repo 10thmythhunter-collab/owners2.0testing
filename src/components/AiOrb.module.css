@@ -29,9 +29,10 @@
 
 .orbIcon {
   position: absolute;
-  inset: 26%;
-  width: 48%;
-  height: 48%;
+  inset: 17%;
+  width: 66%;
+  height: 66%;
+  color: #fff;
   /* Soft navy shadow separates the white icon from the light parts of the cloud. */
   filter: drop-shadow(0 1px 2px rgb(8 20 80 / 0.45));
   pointer-events: none;

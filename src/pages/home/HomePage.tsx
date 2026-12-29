@@ -3,6 +3,7 @@ import { SHOW_VARIANT_SWITCH, type Variant } from '../../variant'
 import { AircraftHero } from './AircraftHero'
 import { AircraftSheet } from './AircraftSheet'
 import { BottomNav } from './BottomNav'
+import { Greeting } from './Greeting'
 import { MarketCard } from './MarketCard'
 import { QuickActions } from './QuickActions'
 
@@ -17,6 +18,7 @@ export function HomePage({ variant, onVariantChange, onOpenCost, onOpenAira }: P
   return (
     <>
       {SHOW_VARIANT_SWITCH && <VariantSwitch value={variant} onChange={onVariantChange} />}
+      <Greeting />
       <main>
         <AircraftHero onOpenCost={onOpenCost} />
         <QuickActions />

@@ -1,4 +1,4 @@
-import sparklesIcon from '../assets/sparkles.svg'
+import { AiraMark } from './AiraMark'
 import { OrbCloud } from './OrbCloud'
 import styles from './AiOrb.module.css'
 
@@ -9,7 +9,7 @@ export function AiOrb({ size }: { size: number }) {
       <span className={styles.orbBackground}>
         <OrbCloud className={styles.orbCloud} size={size} />
       </span>
-      <img className={styles.orbIcon} src={sparklesIcon} alt="" />
+      <AiraMark className={styles.orbIcon} />
     </span>
   )
 }
