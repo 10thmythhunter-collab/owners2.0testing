@@ -1,0 +1,28 @@
+.header {
+  display: flex;
+  align-items: center;
+  margin: 8px var(--page-gutter) 0;
+  color: #fff;
+  /* The sun is right behind the arrow and the title. */
+  filter: drop-shadow(0 1px 3px rgb(12 42 96 / 0.6));
+}
+
+.header h1 {
+  font-size: 18px;
+  font-weight: 590;
+  line-height: 24px;
+}
+
+/* 44px to tap, while the arrow itself stays in line with the cards. */
+.back {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -10px;
+}
+
+/* A thin dark edge, because the arrow is white on the brightest part of the sun. */
+.back img {
+  filter: drop-shadow(0 0 0.5px rgb(12 42 96 / 0.9)) drop-shadow(0 0 1.5px rgb(12 42 96 / 0.8));
+}

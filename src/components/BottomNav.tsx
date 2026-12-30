@@ -18,26 +18,30 @@ type Props = {
   /** The screen above the dock. */
   route: Route
   onOpenHome: () => void
+  onOpenNotifications: () => void
   onOpenAira: () => void
 }
 
+/* Every other screen with the dock belongs to "Home" for now. */
+const tabFor = (route: Route) => (route === 'notifications' ? 'Notification' : 'Home')
+
 /** Dock shared by the main screens. It stays in place while the screen above it changes. */
-export function BottomNav({ route, onOpenHome, onOpenAira }: Props) {
-  const [activeTab, setActiveTab] = useState('Home')
+export function BottomNav({ route, onOpenHome, onOpenNotifications, onOpenAira }: Props) {
+  const [activeTab, setActiveTab] = useState(tabFor(route))
   const [hasMoved, setHasMoved] = useState(false)
   const activeIndex = tabs.findIndex(({ label }) => label === activeTab)
 
-  // Every screen with the dock belongs to "Home" for now.
   const [shownRoute, setShownRoute] = useState(route)
   if (route !== shownRoute) {
     setShownRoute(route)
-    setActiveTab('Home')
+    setActiveTab(tabFor(route))
   }
 
   function choose(label: string) {
     if (label !== activeTab) setHasMoved(true)
     setActiveTab(label)
     if (label === 'Home' && route !== 'home') onOpenHome()
+    if (label === 'Notification' && route !== 'notifications') onOpenNotifications()
   }
 
   return (

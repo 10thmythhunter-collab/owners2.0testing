@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 
-export type Route = 'home' | 'cost-to-run' | 'proforma' | 'aira'
+export type Route = 'home' | 'cost-to-run' | 'proforma' | 'aira' | 'notifications' | 'settings'
 
 /* Where "back" leads when a screen was opened directly from a link. */
 const PARENT: Record<Route, Route> = {
@@ -8,6 +8,8 @@ const PARENT: Record<Route, Route> = {
   'cost-to-run': 'home',
   proforma: 'cost-to-run',
   aira: 'home',
+  notifications: 'home',
+  settings: 'home',
 }
 
 /* Scroll position of the screens underneath the current one. */

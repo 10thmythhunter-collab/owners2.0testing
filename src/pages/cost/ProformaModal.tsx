@@ -7,6 +7,7 @@ import radioOnIcon from '../../assets/radio-on.svg'
 import removeIcon from '../../assets/remove-file.svg'
 import uploadIcon from '../../assets/upload.svg'
 import { Modal } from '../../components/Modal'
+import { SwitchCard } from '../../components/SwitchCard'
 import { PRIVATE_ADDRESS } from './proforma'
 import styles from './ProformaModal.module.css'
 
@@ -144,21 +145,12 @@ export function ProformaModal({ onClose, onContinue }: Props) {
           </div>
         ))}
 
-        <label className={styles.benchmark}>
-          <span>
-            <strong>Add my figures to the benchmark</strong>
-            <span>
-              Anonymised and pooled with other owners. It sharpens the usual range for everyone, you
-              included.
-            </span>
-          </span>
-          <input
-            type="checkbox"
-            role="switch"
-            checked={sharesFigures}
-            onChange={(event) => setSharesFigures(event.target.checked)}
-          />
-        </label>
+        <SwitchCard
+          title="Add my figures to the benchmark"
+          note="Anonymised and pooled with other owners. It sharpens the usual range for everyone, you included."
+          checked={sharesFigures}
+          onChange={setSharesFigures}
+        />
       </div>
 
       <p className={styles.privacy}>

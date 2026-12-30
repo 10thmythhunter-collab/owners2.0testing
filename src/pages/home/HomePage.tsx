@@ -10,13 +10,14 @@ type Props = {
   variant: Variant
   onVariantChange: (variant: Variant) => void
   onOpenCost: () => void
+  onOpenSettings: () => void
 }
 
-export function HomePage({ variant, onVariantChange, onOpenCost }: Props) {
+export function HomePage({ variant, onVariantChange, onOpenCost, onOpenSettings }: Props) {
   return (
     <>
       {SHOW_VARIANT_SWITCH && <VariantSwitch value={variant} onChange={onVariantChange} />}
-      <Greeting />
+      <Greeting onOpenSettings={onOpenSettings} />
       <main>
         <AircraftHero onOpenCost={onOpenCost} />
         <QuickActions />

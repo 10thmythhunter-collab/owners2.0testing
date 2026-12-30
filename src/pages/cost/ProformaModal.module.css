@@ -5,8 +5,7 @@
 }
 
 .address,
-.option,
-.benchmark {
+.option {
   padding: 16px;
   border-radius: 16px;
   background: #f4f5f7;
@@ -204,69 +203,6 @@
   width: 44px;
   height: 44px;
   margin: -10px;
-}
-
-.benchmark {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  cursor: pointer;
-}
-
-.benchmark > span {
-  flex: 1;
-  min-width: 0;
-}
-
-.benchmark strong {
-  display: block;
-  font-size: 16px;
-  font-weight: 590;
-  line-height: 24px;
-}
-
-.benchmark span span {
-  display: block;
-  color: #16306acc;
-  font-size: 13px;
-  line-height: 17px;
-}
-
-.benchmark input {
-  flex: none;
-  width: 51px;
-  height: 31px;
-  margin: 0;
-  padding: 2px;
-  border-radius: 16px;
-  background: #16306a29;
-  appearance: none;
-  cursor: pointer;
-  transition: background 200ms;
-}
-
-.benchmark input::before {
-  content: '';
-  display: block;
-  width: 27px;
-  height: 27px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 3px 8px #00000026, 0 3px 1px #0000000f;
-  transition: translate 200ms;
-}
-
-.benchmark input:checked {
-  background: var(--color-navy);
-}
-
-.benchmark input:checked::before {
-  translate: 20px;
-}
-
-.benchmark input:focus-visible {
-  outline: 2px solid #4b83e6;
-  outline-offset: 2px;
 }
 
 .privacy {

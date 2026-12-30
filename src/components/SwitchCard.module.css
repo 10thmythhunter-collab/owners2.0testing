@@ -1,0 +1,66 @@
+.card {
+  display: flex;
+  padding: 16px;
+  border-radius: 16px;
+  background: #f4f5f7;
+  color: var(--color-navy);
+  gap: 16px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.card > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.card > span > strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 590;
+  line-height: 24px;
+}
+
+.card > span > span {
+  display: block;
+  color: #16306acc;
+  font-size: 13px;
+  line-height: 17px;
+}
+
+.card input {
+  flex: none;
+  width: 51px;
+  height: 31px;
+  margin: 0;
+  padding: 2px;
+  border-radius: 16px;
+  background: #16306a29;
+  appearance: none;
+  cursor: pointer;
+  transition: background 200ms;
+}
+
+.card input::before {
+  content: '';
+  display: block;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 8px #00000026, 0 3px 1px #0000000f;
+  transition: translate 200ms;
+}
+
+.card input:checked {
+  background: var(--color-navy);
+}
+
+.card input:checked::before {
+  translate: 20px;
+}
+
+.card input:focus-visible {
+  outline: 2px solid #4b83e6;
+  outline-offset: 2px;
+}

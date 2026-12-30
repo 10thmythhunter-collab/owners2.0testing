@@ -1,0 +1,46 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 12px var(--page-gutter) calc(24px + var(--nav-offset));
+  color: #f3f3f3;
+}
+
+.main h2 {
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  /* "Legal" sits on the bright edge of the sun. */
+  text-shadow: 0 0 2px rgb(12 42 96 / 0.5), 0 1px 4px rgb(12 42 96 / 0.6);
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #ffffff0f;
+  backdrop-filter: blur(2px);
+  font-size: 16px;
+  line-height: 20px;
+  text-align: left;
+}
+
+button.card:active {
+  background: #ffffff24;
+}
+
+.card img {
+  rotate: -90deg;
+}
+
+.card dd {
+  margin-top: 2px;
+  color: #f3f3f3b3;
+  font-size: 13px;
+  line-height: 18px;
+}

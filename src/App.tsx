@@ -7,6 +7,8 @@ import { AiraPage } from './pages/aira/AiraPage'
 import { CostToRunPage } from './pages/cost/CostToRunPage'
 import { ProformaPage } from './pages/cost/ProformaPage'
 import { HomePage } from './pages/home/HomePage'
+import { NotificationsPage } from './pages/notifications/NotificationsPage'
+import { SettingsPage } from './pages/settings/SettingsPage'
 import { getInitialVariant, saveVariant, type Variant } from './variant'
 
 function App() {
@@ -42,16 +44,27 @@ function App() {
           />
         ) : route === 'aira' ? (
           <AiraPage onBack={goBack} />
+        ) : route === 'notifications' ? (
+          <NotificationsPage onBack={goBack} />
+        ) : route === 'settings' ? (
+          <SettingsPage onBack={goBack} />
         ) : (
           <HomePage
             variant={variant}
             onVariantChange={changeVariant}
             onOpenCost={() => open('cost-to-run')}
+            onOpenSettings={() => open('settings')}
           />
         )}
 
-        {(route === 'home' || route === 'cost-to-run') && (
-          <BottomNav route={route} onOpenHome={goBack} onOpenAira={() => open('aira')} />
+        {(route === 'home' || route === 'cost-to-run' || route === 'notifications') && (
+          <BottomNav
+            route={route}
+            // Notifications can be opened from any screen, so "back" isn't always home.
+            onOpenHome={() => (route === 'notifications' ? open('home') : goBack())}
+            onOpenNotifications={() => open('notifications')}
+            onOpenAira={() => open('aira')}
+          />
         )}
       </Screen>
     </DeviceFrame>

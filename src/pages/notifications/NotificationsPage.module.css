@@ -1,0 +1,190 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  /* Bottom space keeps the last row clear of the fixed navigation. */
+  padding: 12px var(--page-gutter) calc(80px + var(--nav-offset));
+  color: #f3f3f3;
+}
+
+.requests {
+  padding: 4px 16px;
+  border-radius: 16px;
+  background: #ffffff0f;
+  backdrop-filter: blur(2px);
+}
+
+.title {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.requests .title {
+  width: 100%;
+  min-height: 48px;
+}
+
+.count {
+  min-width: 22px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #fff;
+  color: #16306a;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.toggle[aria-expanded='true'] .count {
+  opacity: 0;
+}
+
+.chevron {
+  margin-left: auto;
+}
+
+.toggle[aria-expanded='true'] .chevron {
+  rotate: 180deg;
+}
+
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.fold[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.fold > div {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.divided {
+  margin-bottom: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(255 255 255 / 0.16);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #ffffff14;
+}
+
+.row > div {
+  min-width: 0;
+}
+
+.row h3,
+.row p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row h3 {
+  color: #f3f3f3;
+  font-size: 16px;
+  font-weight: 510;
+  line-height: 20px;
+}
+
+.row p {
+  color: #dedede;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.status {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #e2e5eb;
+  color: #1e1e1e;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.status[data-status='Sent'] {
+  background: #0b1b3f;
+  color: #e2e5eb;
+}
+
+.notices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* With nothing to list, the message sits around the middle of the screen. */
+.notices[data-empty] {
+  gap: 20px;
+  align-items: center;
+  margin-top: clamp(48px, 22svh, 200px);
+}
+
+.empty {
+  color: #dedede;
+  font-size: 15px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.notices .empty {
+  max-width: 345px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fold {
+    transition:
+      grid-template-rows 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease-out;
+  }
+
+  .chevron {
+    transition: rotate 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .count {
+    transition: opacity 280ms ease-out;
+  }
+}
+
+/* Keeps the full date visible next to the status on the smallest phones. */
+@media (max-width: 359px) {
+  .requests {
+    padding-inline: 8px;
+  }
+
+  .row {
+    padding-inline: 8px;
+  }
+
+  .row h3 {
+    font-size: 14px;
+  }
+
+  .row p {
+    font-size: 12px;
+    white-space: normal;
+  }
+}
