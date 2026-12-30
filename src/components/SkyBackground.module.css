@@ -14,6 +14,7 @@
   inset: 0;
   /* Keeps the color burn below inside its own sky while two of them overlap. */
   isolation: isolate;
+  overflow: hidden;
   /* Seen while the scene loads, or if WebGL or the network is unavailable. */
   background: linear-gradient(#2f6fc2, #3f82d3 50%, #50a2f0);
 }
@@ -42,6 +43,24 @@
   height: 100%;
   /* Both scenes are drawn with the light on the left, where the titles are. Mirrored, it shines from the right. */
   transform: scaleX(-1);
+}
+
+/* Reaches past the top right corner, so only the edge of the moon shows. A larger
+   distance hides more of it. */
+.layer[data-sky='dark'] .scene {
+  /* The moon grows with the height of the screen, so this does too. */
+  --moon-hidden: 4.2lvh;
+
+  width: calc(100% + var(--moon-hidden));
+  height: calc(100% + var(--moon-hidden));
+  margin-top: calc(-1 * var(--moon-hidden));
+}
+
+/* Same condition as DeviceFrame.module.css: the phone's round corner already hides a part. */
+@media (min-width: 768px) and (min-height: 500px) {
+  .layer[data-sky='dark'] .scene {
+    --moon-hidden: 14px;
+  }
 }
 
 .scene[data-intro='waiting'] {
