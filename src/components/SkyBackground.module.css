@@ -7,19 +7,48 @@
   /* lvh keeps the size stable while a phone's browser bar hides and shows. */
   height: var(--screen-height, 100lvh);
   pointer-events: none;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  /* Keeps the color burn below inside its own sky while two of them overlap. */
+  isolation: isolate;
   /* Seen while the scene loads, or if WebGL or the network is unavailable. */
   background: linear-gradient(#2f6fc2, #3f82d3 50%, #50a2f0);
 }
 
+.layer[data-sky='dark'] {
+  background: linear-gradient(#1b2640, #111d40 60%, #0f2050);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .layer[data-entering] {
+    animation: fade-in 700ms ease-out both;
+  }
+
+  .scene[data-intro='fading'] {
+    animation: fade-in 1200ms ease-out both;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
 .scene {
   height: 100%;
+  /* Both scenes are drawn with the light on the left, where the titles are. Mirrored, it shines from the right. */
+  transform: scaleX(-1);
 }
 
 .scene[data-intro='waiting'] {
   opacity: 0;
 }
 
-/* The sun sits in the top left corner: it fades in first, then the visible
+/* The sun or the moon sits in the top left corner of the scene (top right once mirrored): it fades in first, then the visible
    circle around it grows so the rays reach out across the sky. */
 .scene[data-intro='playing'] {
   mask: radial-gradient(
@@ -55,8 +84,8 @@
   }
 }
 
-.sky::before,
-.sky::after {
+.layer[data-sky='light']::before,
+.layer[data-sky='light']::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -65,12 +94,12 @@
 
 /* Color burn deepens the blue but leaves the bright sun almost untouched.
    A darker color here gives a darker sky. */
-.sky::before {
+.layer[data-sky='light']::before {
   background: rgb(215 185 120);
   mix-blend-mode: color-burn;
 }
 
 /* The scene gets lighter towards the bottom; this evens it out. */
-.sky::after {
+.layer[data-sky='light']::after {
   background: linear-gradient(transparent 25%, rgb(8 32 84 / 0.4));
 }

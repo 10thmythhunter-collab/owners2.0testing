@@ -1,15 +1,20 @@
-import { useState } from 'react'
 import chevronIcon from '../../assets/chevron-down-light.svg'
 import { PageHeader } from '../../components/PageHeader'
 import { SwitchCard } from '../../components/SwitchCard'
 import { ThemeToggle } from '../../components/ThemeToggle'
+import type { Theme } from '../../theme'
 import styles from './SettingsPage.module.css'
 
 const APP_VERSION = '1.1.2'
 
-export function SettingsPage({ onBack }: { onBack: () => void }) {
-  // Only the switch itself for now: the dark theme hasn't been designed yet.
-  const [isDark, setIsDark] = useState(false)
+type Props = {
+  theme: Theme
+  onThemeChange: (theme: Theme) => void
+  onBack: () => void
+}
+
+export function SettingsPage({ theme, onThemeChange, onBack }: Props) {
+  const isDark = theme === 'dark'
 
   return (
     <>
@@ -36,8 +41,8 @@ export function SettingsPage({ onBack }: { onBack: () => void }) {
         </section>
 
         <div data-enter="4">
-          <SwitchCard title="App theme" note="Change app theme to dark">
-            <ThemeToggle isDark={isDark} onChange={setIsDark} />
+          <SwitchCard title="App theme" note={`Change app theme to ${isDark ? 'light' : 'dark'}`}>
+            <ThemeToggle isDark={isDark} onChange={(next) => onThemeChange(next ? 'dark' : 'light')} />
           </SwitchCard>
         </div>
       </main>

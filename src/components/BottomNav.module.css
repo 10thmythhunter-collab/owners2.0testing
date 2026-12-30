@@ -142,13 +142,16 @@
   border-radius: 50%;
 }
 
-/* Option B: liquid glass */
-[data-variant='b'] .highlight i {
-  background: rgb(255 255 255 / 0.2);
-  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.4);
+/* Dark theme */
+[data-theme='dark'] .highlight i {
+  background: rgb(255 255 255 / 0.16);
 }
 
-[data-variant='b'] .icon img {
+[data-theme='dark'] .dot {
+  box-shadow: 0 0 0 1.5px #26345f;
+}
+
+[data-theme='dark'] .icon img {
   filter: brightness(0) invert(1);
 }
 

@@ -9,21 +9,22 @@ import { ProformaPage } from './pages/cost/ProformaPage'
 import { HomePage } from './pages/home/HomePage'
 import { NotificationsPage } from './pages/notifications/NotificationsPage'
 import { SettingsPage } from './pages/settings/SettingsPage'
-import { getInitialVariant, saveVariant, type Variant } from './variant'
+import { applyTheme, getSavedTheme, saveTheme, type Theme } from './theme'
 
 function App() {
-  const [variant, setVariant] = useState(getInitialVariant)
+  const [theme, setTheme] = useState(getSavedTheme)
   const { route, open, goBack } = useRoute()
   const [hasProforma, setHasProforma] = useState(route === 'proforma')
 
-  function changeVariant(next: Variant) {
-    setVariant(next)
-    saveVariant(next)
+  function changeTheme(next: Theme) {
+    setTheme(next)
+    applyTheme(next)
+    saveTheme(next)
   }
 
   return (
     <DeviceFrame>
-      <Screen variant={variant}>
+      <Screen theme={theme}>
         {route === 'cost-to-run' ? (
           <CostToRunPage
             hasProforma={hasProforma}
@@ -47,11 +48,9 @@ function App() {
         ) : route === 'notifications' ? (
           <NotificationsPage onBack={goBack} />
         ) : route === 'settings' ? (
-          <SettingsPage onBack={goBack} />
+          <SettingsPage theme={theme} onThemeChange={changeTheme} onBack={goBack} />
         ) : (
           <HomePage
-            variant={variant}
-            onVariantChange={changeVariant}
             onOpenCost={() => open('cost-to-run')}
             onOpenSettings={() => open('settings')}
           />

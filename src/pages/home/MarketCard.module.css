@@ -115,7 +115,7 @@
   min-width: 0;
   padding: 16px 12px;
   border-radius: 16px;
-  background: #16306a0a;
+  background: rgb(var(--navy) / 0.04);
 }
 
 .stats dd {
@@ -150,27 +150,26 @@
   }
 }
 
-/* Option B: liquid glass */
-[data-variant='b'] .donut img,
-[data-variant='b'] .divider,
-[data-variant='b'] .legendDivider img {
+/* Dark theme */
+[data-theme='dark'] .donut img,
+[data-theme='dark'] .divider,
+[data-theme='dark'] .legendDivider img {
   filter: brightness(0) invert(1);
 }
 
-[data-variant='b'] .donut .donutTrack,
-[data-variant='b'] .divider,
-[data-variant='b'] .legendDivider img {
+[data-theme='dark'] .donut .donutTrack,
+[data-theme='dark'] .divider,
+[data-theme='dark'] .legendDivider img {
   /* These assets are nearly transparent; the shadows stack them to a visible strength. */
   filter: brightness(0) invert(1) drop-shadow(0 0 0 #fff) drop-shadow(0 0 0 #fff);
 }
 
-[data-variant='b'] .donutLabel span,
-[data-variant='b'] .legend dt,
-[data-variant='b'] .stats dt {
+[data-theme='dark'] .donutLabel span,
+[data-theme='dark'] .legend dt,
+[data-theme='dark'] .stats dt {
   color: var(--glass-muted);
 }
 
-[data-variant='b'] .stats > div {
+[data-theme='dark'] .stats > div {
   background: var(--glass-inner);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
 }

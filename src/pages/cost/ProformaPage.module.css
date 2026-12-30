@@ -160,7 +160,7 @@
   min-height: 64px;
   padding: 10px 16px;
   border-radius: 16px;
-  background: #f4f5f7;
+  background: var(--color-inset);
 }
 
 .inside div {
@@ -209,7 +209,7 @@
   height: 55px;
   border-radius: 32px;
   background: var(--color-navy);
-  color: #fff;
+  color: var(--color-on-navy);
   font-size: 16px;
   line-height: 20px;
 }
@@ -218,17 +218,15 @@
   width: 100%;
   height: 44px;
   margin-bottom: -12px;
-  color: #16306acc;
+  color: rgb(var(--navy) / 0.8);
   font-size: 15px;
 }
 
-/* Option B: liquid glass */
-[data-variant='b'] .footer {
-  position: fixed;
+/* Dark theme */
+[data-theme='dark'] .inside img {
+  filter: brightness(0) invert(1);
 }
 
-[data-variant='b'] .done {
-  background: #fff;
-  color: var(--color-navy);
-  font-weight: 510;
+[data-theme='dark'] .sheetTitle span {
+  color: var(--glass-muted);
 }

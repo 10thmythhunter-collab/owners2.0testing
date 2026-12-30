@@ -33,11 +33,12 @@
   width: 40px;
   height: 40px;
   border-radius: 20px;
-  background: #ffffff1f;
+  /* Dark enough for the white icon, because the sun is right behind it. */
+  background: rgb(12 42 96 / 0.55);
 }
 
 .settings:active {
-  background: #ffffff33;
+  background: rgb(12 42 96 / 0.75);
 }
 
 /* Tap area of 44px around the 40px circle. */

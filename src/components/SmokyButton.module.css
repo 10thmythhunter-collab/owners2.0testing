@@ -20,7 +20,7 @@
   opacity: 0.7;
 }
 
-/* Option B: liquid glass. The pane and the sky show through the smoke. */
-[data-variant='b'] .smoke {
+/* Dark theme. The pane and the sky show through the smoke. */
+[data-theme='dark'] .smoke {
   opacity: 0.8;
 }

@@ -177,7 +177,7 @@
   min-height: 48px;
   padding: 0 16px;
   border-radius: 16px;
-  background: #f4f5f7;
+  background: var(--color-inset);
 }
 
 .costs dt {
@@ -200,32 +200,31 @@
   font-size: 15px;
 }
 
-/* Option B: liquid glass */
-[data-variant='b'] .costs img {
+/* Dark theme */
+[data-theme='dark'] .costs img {
   filter: brightness(0) invert(1);
 }
 
-[data-variant='b'] .divider {
+[data-theme='dark'] .divider {
   /* Nearly transparent asset; the shadows stack it to a visible strength. */
   filter: brightness(0) invert(1) drop-shadow(0 0 0 #fff) drop-shadow(0 0 0 #fff);
 }
 
-[data-variant='b'] .totals > div {
+[data-theme='dark'] .totals > div {
   background: var(--glass-inner);
   color: #fff;
 }
 
-[data-variant='b'] .totals > .activeTotal {
+[data-theme='dark'] .totals > .activeTotal {
   background: #fff;
   color: #0f3e84;
 }
 
-[data-variant='b'] .costs > div {
+[data-theme='dark'] .costs > div {
   background: var(--glass-inner);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22);
 }
 
-[data-variant='b'] .costs dt,
-[data-variant='b'] .costs dd span {
+[data-theme='dark'] .costs dt,
+[data-theme='dark'] .costs dd span {
   color: var(--glass-muted);
 }

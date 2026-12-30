@@ -82,7 +82,7 @@
 
 .viewSwitch button[aria-pressed='true'] {
   background: #fff;
-  color: var(--color-navy);
+  color: #16306a;
 }
 
 @media (prefers-reduced-motion: no-preference) {

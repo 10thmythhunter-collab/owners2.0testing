@@ -1,0 +1,45 @@
+/* Dark theme: glass panes over the night sky. Shared colors and panes are here; the details
+   inside each pane are at the end of that component's own CSS file. */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #0e1a3c;
+  --color-surface: #16234a;
+  --color-inset: rgb(255 255 255 / 0.08);
+  --color-field: rgb(255 255 255 / 0.06);
+  --color-text: #fff;
+  --color-text-muted: rgb(255 255 255 / 0.65);
+  /* Navy text and buttons turn white, and the labels on those buttons turn navy. */
+  --navy: 255 255 255;
+  --color-on-navy: #0d2159;
+  --color-overlay: rgb(4 10 28 / 0.5);
+
+  --glass-text: #fff;
+  --glass-muted: rgb(255 255 255 / 0.7);
+  --glass-inner: rgb(255 255 255 / 0.08);
+  --glass-edge: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+}
+
+[data-theme='dark'] [data-surface='card'] {
+  background: rgb(255 255 255 / 0.07);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--glass-edge);
+  color: var(--glass-text);
+}
+
+/* No pane of its own: the rows sit straight on the sky. */
+[data-theme='dark'] [data-surface='sheet'] {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  color: var(--glass-text);
+}
+
+/* These float over the page, so a darker tint and more blur keep them readable. */
+[data-theme='dark'] [data-surface='bar'],
+[data-theme='dark'] [data-surface='footer'] {
+  border-color: rgb(255 255 255 / 0.16);
+  background: linear-gradient(rgb(255 255 255 / 0.1) 0 0), rgb(14 26 60 / 0.6);
+  backdrop-filter: blur(20px);
+  color: var(--glass-text);
+}

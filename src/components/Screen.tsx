@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react'
-import type { Variant } from '../variant'
+import type { Theme } from '../theme'
 import { SkyBackground } from './SkyBackground'
 import { StatusBar } from './StatusBar'
 import styles from './Screen.module.css'
 
-/** Shared base of every page: sky, status bar and the A/B design option. */
-export function Screen({ variant, children }: { variant: Variant; children: ReactNode }) {
+/** Shared base of every page: sky and status bar. */
+export function Screen({ theme, children }: { theme: Theme; children: ReactNode }) {
   return (
-    <div className={styles.page} data-variant={variant}>
-      <SkyBackground />
+    <div className={styles.page}>
+      <SkyBackground theme={theme} />
       <StatusBar />
       {children}
     </div>

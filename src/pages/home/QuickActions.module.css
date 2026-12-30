@@ -20,7 +20,7 @@
   gap: 8px;
   align-items: center;
   border-radius: 12px;
-  color: #16306ab3;
+  color: rgb(var(--navy) / 0.7);
   font-size: 13px;
   font-weight: 510;
   line-height: 17px;
@@ -41,7 +41,7 @@
 }
 
 .primary .icon {
-  border: 4px solid #16306a29;
+  border: 4px solid rgb(var(--navy) / 0.16);
   background: var(--color-navy) padding-box;
 }
 
@@ -68,45 +68,39 @@
   line-height: 20px;
 }
 
-/* Option B: liquid glass */
-[data-variant='b'] .action {
+/* Dark theme */
+[data-theme='dark'] .action {
   color: var(--glass-muted);
 }
 
-[data-variant='b'] .icon {
+[data-theme='dark'] .icon {
   background: var(--glass-inner);
-  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.4), inset 0 -1px 1px rgb(255 255 255 / 0.12);
 }
 
-[data-variant='b'] .icon img,
-[data-variant='b'] .title img,
-[data-variant='b'] .divider {
+[data-theme='dark'] .icon img,
+[data-theme='dark'] .title img,
+[data-theme='dark'] .divider {
   filter: brightness(0) invert(1);
 }
 
-[data-variant='b'] .divider {
+[data-theme='dark'] .divider {
   /* These assets are nearly transparent; the shadows stack them to a visible strength. */
   filter: brightness(0) invert(1) drop-shadow(0 0 0 #fff) drop-shadow(0 0 0 #fff);
 }
 
-[data-variant='b'] .primary {
+[data-theme='dark'] .primary {
   color: var(--glass-text);
 }
 
-[data-variant='b'] .primary .icon {
-  border-color: rgb(255 255 255 / 0.28);
-  background: #fff padding-box;
-  box-shadow: none;
+[data-theme='dark'] .primary .icon {
+  border-color: rgb(255 255 255 / 0.16);
+  background: #16306a padding-box;
 }
 
-[data-variant='b'] .primary .icon img {
-  filter: brightness(0);
-}
-
-[data-variant='b'] .title {
+[data-theme='dark'] .title {
   color: var(--glass-text);
 }
 
-[data-variant='b'] .note {
+[data-theme='dark'] .note {
   color: var(--glass-muted);
 }

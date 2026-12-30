@@ -6,7 +6,7 @@
   overscroll-behavior: contain;
   /* Close to the top on phones, so the card stays above the on-screen keyboard. */
   padding: calc(40px + env(safe-area-inset-top)) var(--page-gutter) 24px;
-  background: #00000029;
+  background: var(--color-overlay);
   backdrop-filter: blur(6px);
 }
 
@@ -45,7 +45,7 @@
 
 .title {
   margin-bottom: 20px;
-  color: #000;
+  color: var(--color-text);
   font-size: 30px;
   font-weight: 510;
   line-height: 36px;

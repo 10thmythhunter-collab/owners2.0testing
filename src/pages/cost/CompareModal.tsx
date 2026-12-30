@@ -78,7 +78,7 @@ export function CompareModal({ onClose }: { onClose: () => void }) {
         {result ? (
           <>
             <p className={styles.headline}>
-              <img src={result.isUsual ? circleCheckIcon : infoIcon} width="22" height="22" alt="" />
+              <img className={result.isUsual ? undefined : styles.info} src={result.isUsual ? circleCheckIcon : infoIcon} width="22" height="22" alt="" />
               {result.headline}
             </p>
             <p className={styles.detail}>{result.detail}</p>

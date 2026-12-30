@@ -6,8 +6,15 @@
   --color-surface: #fff;
   --color-text: #1e1e1e;
   --color-text-muted: #1e1e1e99;
-  --color-navy: #16306a;
-  --color-navy-soft: #16306a14;
+  /* Lighter blocks inside a card. */
+  --color-inset: #f4f5f7;
+  --color-field: #fff;
+  --navy: 22 48 106;
+  --color-navy: rgb(var(--navy));
+  --color-navy-soft: rgb(var(--navy) / 0.08);
+  --color-on-navy: #fff;
+  /* Behind an open modal. */
+  --color-overlay: rgb(0 0 0 / 0.16);
 
   /* 16px on phones; grows on wider screens so content stays at most 528px wide. */
   --page-gutter: max(16px, (100% - 528px) / 2);
