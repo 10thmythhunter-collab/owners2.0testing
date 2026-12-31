@@ -8,8 +8,53 @@
   display: none;
 }
 
+/* Content scrolling under the real status bar blurs and fades into the sky, so the white clock
+   and battery stay readable. Without a status bar over the page the strip has no height. */
+.blur {
+  --tint: 42 89 157;
+
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  height: calc(env(safe-area-inset-top) * 1.35);
+  background: linear-gradient(rgb(var(--tint) / 0.75), rgb(var(--tint) / 0.5) 65%, transparent);
+  backdrop-filter: blur(14px);
+  mask: linear-gradient(#000 65%, transparent);
+  pointer-events: none;
+}
+
+[data-theme='dark'] .blur {
+  --tint: 27 38 64;
+}
+
+/* Hidden at the top of the page, where only the sky is behind the status bar. */
+@supports (animation-timeline: scroll()) {
+  .blur {
+    opacity: 0;
+    animation: blur-in linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 40px;
+  }
+}
+
+@keyframes blur-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 /* Keep this condition in sync with DeviceFrame.module.css. */
 @media (min-width: 768px) and (min-height: 500px) {
+  .blur {
+    display: none;
+  }
+
   .bar {
     display: flex;
     align-items: center;
