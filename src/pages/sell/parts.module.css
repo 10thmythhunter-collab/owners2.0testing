@@ -1,0 +1,185 @@
+/* 44px to tap, while the arrow itself stays in line with the cards. */
+.back {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -10px;
+}
+
+.stepper {
+  width: 100%;
+  color: #f3f3f3;
+  font-size: 14px;
+}
+
+.stepper p {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.stepIcon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.2);
+}
+
+/* Next to the title, because the sun shines in the right corner. */
+.stepCount::before {
+  content: '·';
+  margin-right: 9px;
+}
+
+.segments {
+  display: flex;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.segments i {
+  flex: 1;
+  overflow: hidden;
+  height: 3px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.3);
+}
+
+/* Fills up while the plane flies to the new step: same times as in FlightPath.tsx. */
+.segments i::before {
+  content: '';
+  display: block;
+  height: 100%;
+  background: #fff;
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 1700ms cubic-bezier(0.65, 0, 0.35, 1) 350ms;
+}
+
+.segments i[data-done]::before {
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segments i::before {
+    transition: none;
+  }
+}
+
+.bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px var(--page-gutter) max(28px, env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -4px 20px #0b1b3f1f;
+}
+
+.aira {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 110px;
+  padding: 16px 20px 16px 16px;
+  border-radius: 24px;
+  color: #fff;
+  text-align: left;
+  text-shadow: 0 1px 4px rgb(12 42 96 / 0.35);
+}
+
+/* Stays on the clear half; the smoke covers the other one. */
+.airaText {
+  display: flex;
+  flex: 0 1 66%;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.airaText strong {
+  font-size: 17px;
+  font-weight: 590;
+  line-height: 22px;
+}
+
+.airaIcons {
+  display: flex;
+  flex: none;
+  gap: 14px;
+  align-items: center;
+}
+
+.airaIcons img {
+  filter: brightness(0) invert(1) drop-shadow(0 1px 3px rgb(8 20 80 / 0.5));
+}
+
+.chip {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 20px;
+  background: rgb(33 141 0 / 0.16);
+  color: #1b7500;
+  font-size: 13px;
+  font-weight: 510;
+  line-height: 18px;
+}
+
+.chip img {
+  flex: none;
+}
+
+.amber {
+  display: flex;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 24px;
+  background: rgb(178 104 0 / 0.16);
+  color: #8f5300;
+  font-size: 13px;
+  font-weight: 510;
+  line-height: 19px;
+}
+
+.amber img {
+  flex: none;
+  align-self: flex-start;
+}
+
+.amber strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 590;
+}
+
+/* Dark theme */
+[data-theme='dark'] .chip {
+  background: rgb(67 221 20 / 0.16);
+  color: #6fe64a;
+}
+
+[data-theme='dark'] .chip img {
+  filter: brightness(1.8);
+}
+
+[data-theme='dark'] .amber {
+  background: rgb(255 176 64 / 0.16);
+  color: #ffc470;
+}
+
+[data-theme='dark'] .amber img {
+  filter: brightness(1.6);
+}

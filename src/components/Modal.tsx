@@ -1,5 +1,6 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useId, useRef, type ReactNode } from 'react'
 import styles from './Modal.module.css'
+import { useDialog } from './useDialog'
 
 type Props = {
   title: string
@@ -15,23 +16,7 @@ export function Modal({ title, onClose, centered, children }: Props) {
   const overlayRef = useRef<HTMLDivElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
 
-  // The page behind can't be scrolled, tapped or reached with the keyboard.
-  useEffect(() => {
-    const overlay = overlayRef.current!
-    const opener = document.activeElement
-    const behind = [...overlay.parentElement!.children].filter((element) => element !== overlay)
-    const scrollers = [document.documentElement, document.querySelector<HTMLElement>('[data-scroller]')]
-
-    for (const element of behind) element.toggleAttribute('inert', true)
-    for (const scroller of scrollers) scroller?.style.setProperty('overflow', 'hidden')
-    dialogRef.current!.focus({ preventScroll: true })
-
-    return () => {
-      for (const element of behind) element.toggleAttribute('inert', false)
-      for (const scroller of scrollers) scroller?.style.removeProperty('overflow')
-      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true })
-    }
-  }, [])
+  useDialog(overlayRef, dialogRef)
 
   return (
     <div

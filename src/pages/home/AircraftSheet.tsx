@@ -25,7 +25,7 @@ export function AircraftSheet() {
   const [activeTab, setActiveTab] = useState<TabId>('watching')
 
   return (
-    <section className={styles.sheet} data-surface="sheet" data-enter="4">
+    <section id="watched-aircraft" className={styles.sheet} data-surface="sheet" data-enter="4">
       <SegmentedTabs tabs={tabs} active={activeTab} onChange={setActiveTab} />
 
       <ul className={styles.list}>

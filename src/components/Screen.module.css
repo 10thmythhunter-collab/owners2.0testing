@@ -6,3 +6,12 @@
   overflow-x: clip;
   background: var(--color-bg);
 }
+
+/* Opened from the Home Screen, iOS reports a screen that is shorter by the status bar
+   (webkit.org/b/313800) and fills the rest with a solid color under short pages. lvh is still
+   the whole screen, so a page this tall draws its sky down to the bottom edge. */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  .page {
+    min-height: var(--page-min-height, 100lvh);
+  }
+}

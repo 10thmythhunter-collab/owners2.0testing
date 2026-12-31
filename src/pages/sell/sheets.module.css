@@ -1,0 +1,399 @@
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--color-inset);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.card h3 {
+  font-size: 17px;
+  font-weight: 590;
+  line-height: 24px;
+}
+
+.between {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.between > span {
+  flex: none;
+}
+
+.small {
+  color: rgb(var(--navy) / 0.65);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.footnote {
+  color: rgb(var(--navy) / 0.7);
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* Counsel engagement */
+.firmMark,
+.monogram {
+  width: 88px;
+  height: 88px;
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: #16306a;
+  color: #fff;
+  font-size: 32px;
+  font-weight: 590;
+}
+
+.card .fee {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 36px;
+}
+
+.fee span {
+  align-self: flex-end;
+  color: rgb(var(--navy) / 0.6);
+  font-size: 16px;
+  font-weight: 510;
+  line-height: 28px;
+}
+
+.services {
+  gap: 20px;
+  font-size: 16px;
+  font-weight: 510;
+  line-height: 22px;
+}
+
+.services li,
+.ready li {
+  display: flex;
+  gap: 14px;
+}
+
+.services i,
+.ready i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #33c759;
+}
+
+/* Label and value, one under the other */
+.rows > div {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid rgb(var(--navy) / 0.08);
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.rows > div:last-child {
+  padding-bottom: 0;
+}
+
+.rows dt {
+  flex: none;
+  max-width: 62%;
+  color: rgb(var(--navy) / 0.65);
+}
+
+.rows dd {
+  font-weight: 510;
+  text-align: right;
+}
+
+.statement .rows > div:last-child {
+  font-size: 17px;
+}
+
+.statement .rows > div:last-child > * {
+  color: inherit;
+  font-weight: 590;
+}
+
+/* Agreement */
+.readMore {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  align-self: center;
+  height: 40px;
+  margin-top: -8px;
+  padding: 0 12px 0 16px;
+  border-radius: 999px;
+  background: var(--color-inset);
+  font-size: 15px;
+  font-weight: 510;
+}
+
+.agreeing {
+  flex-direction: row;
+  gap: 14px;
+}
+
+.agreeing h3 {
+  margin-bottom: 2px;
+  font-size: 16px;
+}
+
+.signature {
+  gap: 0;
+}
+
+.signature p {
+  color: rgb(var(--navy) / 0.65);
+  font-size: 13px;
+}
+
+.signature p:nth-child(2) {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 4px 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgb(var(--navy) / 0.3);
+  color: inherit;
+  font-size: 24px;
+  font-weight: 590;
+  line-height: 30px;
+}
+
+/* Payout */
+.amount {
+  font-size: clamp(44px, 14vw, 56px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.chips {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Survey */
+.days {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.days legend {
+  padding: 0;
+  font-size: 16px;
+  font-weight: 510;
+  line-height: 24px;
+}
+
+.days p {
+  color: rgb(var(--navy) / 0.65);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.days div {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.days label {
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  align-items: center;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid rgb(var(--navy) / 0.12);
+  border-radius: 16px;
+  background: var(--color-inset);
+  font-size: 16px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 200ms;
+}
+
+.days label:has(:checked) {
+  border-color: var(--color-navy);
+}
+
+.days label:has(:focus-visible) {
+  outline: 2px solid #4b83e6;
+  outline-offset: 2px;
+}
+
+/* Covers the option, under the drawn radio. */
+.days input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.todo,
+.checks {
+  gap: 14px;
+}
+
+.todo {
+  display: flex;
+  flex-direction: column;
+}
+
+.todo li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 15px;
+}
+
+.todo img {
+  flex: none;
+}
+
+.quietChip {
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(var(--navy) / 0.08);
+  font-size: 13px;
+  font-weight: 510;
+}
+
+.passed {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: rgb(33 141 0 / 0.12);
+}
+
+/* Before closing */
+.checks li {
+  display: flex;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.checks small {
+  display: block;
+  margin-top: 2px;
+  color: rgb(var(--navy) / 0.65);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.checks i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgb(178 104 0 / 0.16);
+}
+
+.checks i:not([data-clear])::before {
+  content: '';
+  width: 2px;
+  height: 8px;
+  border-radius: 1px;
+  background: #b26800;
+}
+
+.checks i[data-clear] {
+  background: rgb(33 141 0 / 0.14);
+}
+
+/* Closing */
+.ready {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ready li {
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 510;
+}
+
+.ready i {
+  width: 20px;
+  height: 20px;
+}
+
+.wire {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: rgb(var(--navy) / 0.7);
+  font-size: 13px;
+  line-height: 17px;
+}
+
+.wire span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgb(var(--navy) / 0.08);
+}
+
+/* Dark theme */
+[data-theme='dark'] .tint {
+  filter: brightness(0) invert(1);
+}
+
+[data-theme='dark'] .checks i[data-clear],
+[data-theme='dark'] .passed {
+  background: rgb(67 221 20 / 0.2);
+}
+
+[data-theme='dark'] .checks i img,
+[data-theme='dark'] .passed img {
+  filter: brightness(1.8);
+}
+
+[data-theme='dark'] .checks i:not([data-clear]) {
+  background: rgb(255 176 64 / 0.2);
+}
+
+[data-theme='dark'] .checks i:not([data-clear])::before {
+  background: #ffc470;
+}

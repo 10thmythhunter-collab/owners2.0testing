@@ -1,6 +1,19 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 
-export type Route = 'home' | 'cost-to-run' | 'proforma' | 'aira' | 'notifications' | 'settings'
+export type Route =
+  | 'home'
+  | 'cost-to-run'
+  | 'proforma'
+  | 'aira'
+  | 'notifications'
+  | 'settings'
+  | 'sell'
+  | 'sell-buyers'
+  | 'sell-offers'
+  | 'sell-offer'
+  | 'sell-counsel'
+  | 'sell-deal'
+  | 'sell-sold'
 
 /* Where "back" leads when a screen was opened directly from a link. */
 const PARENT: Record<Route, Route> = {
@@ -10,6 +23,13 @@ const PARENT: Record<Route, Route> = {
   aira: 'home',
   notifications: 'home',
   settings: 'home',
+  sell: 'home',
+  'sell-buyers': 'home',
+  'sell-offers': 'home',
+  'sell-offer': 'sell-offers',
+  'sell-counsel': 'sell-offer',
+  'sell-deal': 'home',
+  'sell-sold': 'home',
 }
 
 /* Scroll position of the screens underneath the current one. */
@@ -38,6 +58,8 @@ function setScroll(top: number) {
   window.scrollTo(0, top)
   getScroller()?.scrollTo(0, top)
 }
+
+export const scrollToTop = () => setScroll(0)
 
 /** Current screen, kept in the address so links and the browser's back button work. */
 export function useRoute() {

@@ -8,6 +8,8 @@ import { CostToRunPage } from './pages/cost/CostToRunPage'
 import { ProformaPage } from './pages/cost/ProformaPage'
 import { HomePage } from './pages/home/HomePage'
 import { NotificationsPage } from './pages/notifications/NotificationsPage'
+import { newSale, saleRoute } from './pages/sell/sale'
+import { SellFlow } from './pages/sell/SellFlow'
 import { SettingsPage } from './pages/settings/SettingsPage'
 import { applyTheme, getSavedTheme, saveTheme, type Theme } from './theme'
 
@@ -16,10 +18,20 @@ function App() {
   const { route, open, goBack } = useRoute()
   const [hasProforma, setHasProforma] = useState(route === 'proforma')
 
+  const [sale, setSale] = useState(newSale)
+
   function changeTheme(next: Theme) {
     setTheme(next)
     applyTheme(next)
     saveTheme(next)
+  }
+
+  function openWatchedAircraft() {
+    open('home')
+    // After the home screen is on the page and at its top.
+    window.setTimeout(() => {
+      document.getElementById('watched-aircraft')?.scrollIntoView({ block: 'center' })
+    })
   }
 
   return (
@@ -49,8 +61,19 @@ function App() {
           <NotificationsPage onBack={goBack} />
         ) : route === 'settings' ? (
           <SettingsPage theme={theme} onThemeChange={changeTheme} onBack={goBack} />
+        ) : route !== 'home' ? (
+          <SellFlow
+            route={route}
+            sale={sale}
+            onChange={setSale}
+            open={open}
+            onBack={goBack}
+            onOpenWatched={openWatchedAircraft}
+          />
         ) : (
           <HomePage
+            sale={sale}
+            onOpenSale={() => open(saleRoute[sale.status])}
             onOpenCost={() => open('cost-to-run')}
             onOpenSettings={() => open('settings')}
           />

@@ -1,0 +1,132 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: calc(36px + env(safe-area-inset-top));
+  background: var(--color-overlay);
+  backdrop-filter: blur(6px);
+}
+
+/* Same condition as DeviceFrame.module.css: keeps tall sheets below the drawn status bar. */
+@media (min-width: 768px) and (min-height: 500px) {
+  .overlay {
+    padding-top: 66px;
+  }
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-radius: 32px 32px 0 0;
+  outline: none;
+  background: var(--color-surface);
+  box-shadow: 0 -8px 32px #0b1b3f1f;
+  color: var(--color-navy);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sheet[data-dragging] {
+  transition: none;
+}
+
+/* The bar is small, the area to grab is not. */
+.handle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: 28px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.handle::before {
+  content: '';
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(var(--navy) / 0.16);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: 4px var(--page-gutter) max(24px, calc(8px + env(safe-area-inset-bottom)));
+}
+
+.content > * {
+  flex: none;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  text-align: center;
+}
+
+.header > img {
+  margin-bottom: 12px;
+}
+
+.header h2 {
+  font-size: 20px;
+  font-weight: 590;
+  line-height: 28px;
+}
+
+.header p {
+  color: rgb(var(--navy) / 0.64);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .overlay {
+    animation: overlay-in 250ms ease-out;
+  }
+
+  .sheet {
+    animation: sheet-in 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .overlay[data-closing] {
+    animation: overlay-out 260ms ease-in both;
+  }
+
+  .overlay[data-closing] .sheet {
+    animation: sheet-out 260ms ease-in both;
+  }
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes overlay-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* `translate`, so it adds to the distance dragged with `transform`. */
+@keyframes sheet-in {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@keyframes sheet-out {
+  to {
+    translate: 0 100%;
+  }
+}

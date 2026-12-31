@@ -68,3 +68,15 @@ button:focus-visible {
   outline: 2px solid #4b83e6;
   outline-offset: 2px;
 }
+
+/* Opened from the Home Screen, iOS can show this color in a strip at the bottom edge.
+   It matches the lower end of each sky. */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  :root {
+    background: #1f59a7;
+  }
+
+  :root[data-theme='dark'] {
+    background: #0e2048;
+  }
+}
