@@ -8,7 +8,7 @@
 }
 
 .tallBar {
-  padding-bottom: calc(167px + max(28px, env(safe-area-inset-bottom)));
+  padding-bottom: calc(143px + max(28px, env(safe-area-inset-bottom)));
 }
 
 /* Reaches the edges of the screen, past the gutter. */
@@ -393,11 +393,37 @@
   background: #169958;
 }
 
-/* Offers */
+/* Offers. Compact, so the whole card is above the bar without scrolling. */
+.offers {
+  gap: 16px;
+  padding-bottom: calc(135px + max(28px, env(safe-area-inset-bottom)));
+}
+
+.offers .hero {
+  padding-top: 0;
+}
+
+.offers .hero > img {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 0;
+}
+
+.offers .hero .big {
+  margin-top: 0;
+  font-size: 32px;
+}
+
+/* Short phones: the card matters more than the drawing. */
+@media (max-height: 759px) and (max-width: 767px) {
+  .offers .hero > img {
+    display: none;
+  }
+}
+
 .offer {
-  position: relative;
   height: 100%;
-  padding: 72px 24px 30px;
+  padding: 16px 20px 8px;
   border: 1px solid rgb(255 255 255 / 0.14);
   border-radius: 26px;
   background:
@@ -412,69 +438,59 @@
   border: 1.5px solid rgb(255 255 255 / 0.21);
 }
 
-.badge {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  left: 20px;
-  padding: 5px 11px;
-  border: 1px solid rgb(255 255 255 / 0.16);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.08);
-  font-size: 16px;
-  font-weight: 510;
-  letter-spacing: 0.02em;
-  text-align: center;
-}
-
-.offer h2 {
-  font-size: 28px;
-  font-weight: 590;
-  line-height: 32px;
-}
-
-.offer h2 span {
-  display: inline-block;
+/* Name and price, with the kind of buyer and the badge under them. */
+.offer header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 4px;
+  align-items: center;
+  min-height: 60px;
   color: rgb(246 245 242 / 0.8);
   font-size: 14px;
-  font-weight: 400;
 }
 
-.offerPrice {
-  margin-top: 4px;
+.offer h2,
+.offer .offerPrice {
+  color: #f6f5f2;
   font-size: 24px;
   font-weight: 590;
-  line-height: 28px;
+  line-height: 30px;
+}
+
+.badge {
+  justify-self: end;
+  padding: 3px 10px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+  color: #f6f5f2;
+  font-size: 13px;
+  font-weight: 510;
+  line-height: 18px;
 }
 
 .offer dl {
-  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+  margin-top: 12px;
   border-top: 1px solid rgb(255 255 255 / 0.3);
-  padding-top: 22px;
 }
 
 .offer dl > div {
   display: grid;
   grid-template-columns: 24px 1fr;
-  column-gap: 33px;
-  position: relative;
+  column-gap: 12px;
+  align-items: center;
   padding: 8px 0;
+}
+
+.offer dl > div:first-child {
+  grid-column: 1 / -1;
+}
+
+.offer dl > div:nth-child(-n + 5) {
   border-bottom: 1px solid rgb(255 255 255 / 0.1);
-}
-
-.offer dl > div:last-child {
-  border-bottom: 0;
-}
-
-/* Upright line between the icon and the text. */
-.offer dl > div::before {
-  content: '';
-  position: absolute;
-  top: 12px;
-  bottom: 12px;
-  left: 40px;
-  width: 1px;
-  background: rgb(255 255 255 / 0.16);
 }
 
 .offer dl span {
@@ -490,6 +506,7 @@
   font-size: 13px;
   line-height: 16px;
   opacity: 0.8;
+  white-space: nowrap;
 }
 
 .offer dd {
@@ -498,6 +515,21 @@
   font-size: 17px;
   font-weight: 510;
   line-height: 21px;
+  white-space: nowrap;
+}
+
+@media (max-width: 359px) {
+  .offer {
+    padding-inline: 16px;
+  }
+
+  .offer dl {
+    column-gap: 12px;
+  }
+
+  .offer dl > div {
+    column-gap: 8px;
+  }
 }
 
 .finePrint {

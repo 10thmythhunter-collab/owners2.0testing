@@ -12,8 +12,9 @@ import { compact, millions, netOfFee, offers, vsEstimate, type Offer } from './s
 import styles from './sell.module.css'
 
 const specs = (offer: Offer) => [
-  { icon: estimateIcon, label: 'Vs estimate', value: vsEstimate(offer) },
+  // Across the whole card; the others are in pairs.
   { icon: netIcon, label: 'Net to you', value: millions(netOfFee(offer)) },
+  { icon: estimateIcon, label: 'Vs estimate', value: vsEstimate(offer) },
   { icon: depositIcon, label: 'Deposit', value: compact(offer.deposit) },
   { icon: fundsIcon, label: 'Funds in', value: `${offer.days} days` },
   { icon: closeIcon, label: 'Close by', value: offer.closeDay },
@@ -34,13 +35,12 @@ type Props = {
 export function OffersPage({ offer, onSelect, onAccept, onDecline, onOpenAira, onBack }: Props) {
   return (
     <>
-      <main className={`${styles.page} ${styles.tallBar}`}>
+      <main className={`${styles.page} ${styles.tallBar} ${styles.offers}`}>
         <header className={styles.hero} data-enter="1">
           <BackButton onBack={onBack} />
           <img src={handIcon} alt="" />
-          <p className={styles.eyebrow}>{offers.length} offers</p>
           <h1 className={styles.big}>Firm offers</h1>
-          <p className={styles.strong}>Open until Fri 4 Dec</p>
+          <p className={styles.eyebrow}>{offers.length} offers · open until Fri 4 Dec</p>
         </header>
 
         <div className={styles.fullWidth} data-enter="2">
@@ -52,11 +52,12 @@ export function OffersPage({ offer, onSelect, onAccept, onDecline, onOpenAira, o
           >
             {offers.map((item) => (
               <article key={item.id} className={styles.offer} data-best={item.best || undefined}>
-                {item.best && <span className={styles.badge}>Best offer</span>}
-                <h2>
-                  {item.name} <span>{item.kind}</span>
-                </h2>
-                <p className={styles.offerPrice}>{millions(item.price)}</p>
+                <header>
+                  <h2>{item.name}</h2>
+                  <p className={styles.offerPrice}>{millions(item.price)}</p>
+                  <p>{item.kind}</p>
+                  {item.best && <span className={styles.badge}>Best offer</span>}
+                </header>
                 <dl>
                   {specs(item).map(({ icon, label, value }) => (
                     <div key={label}>
