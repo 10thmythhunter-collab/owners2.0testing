@@ -125,6 +125,12 @@ export function CounselPage({ counsel, onContinue, onBack }: Props) {
               </span>
             )
           }
+          action={
+            <button type="button" className={styles.primary} onClick={() => setPanel('signing')}>
+              <img src={faceIdIcon} alt="" />
+              Sign engagement with Face ID
+            </button>
+          }
           onClose={() => setPanel(null)}
         >
           <div className={sheetStyles.group}>
@@ -152,10 +158,6 @@ export function CounselPage({ counsel, onContinue, onBack }: Props) {
               onChange={setMentionsSale}
             />
           </div>
-          <button type="button" className={styles.primary} onClick={() => setPanel('signing')}>
-            <img src={faceIdIcon} alt="" />
-            Sign engagement with Face ID
-          </button>
           <p className={sheetStyles.footnote}>
             The documents, a viewing and a demo flight open once your letter of intent is accepted
             and your deposit is in escrow. That is this seller’s choice, and the usual one.

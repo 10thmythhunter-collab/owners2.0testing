@@ -81,4 +81,10 @@ button:focus-visible {
   :root:not([data-theme='dark']):has([data-surface='sheet']) {
     background: var(--color-bg);
   }
+
+  /* An open bottom sheet. iOS draws no fixed elements in that strip, only this color. */
+  :root:has([data-bottom-sheet]:not([data-closing])),
+  :root:has([data-bottom-sheet]:not([data-closing])) [data-page] {
+    background: var(--color-surface);
+  }
 }

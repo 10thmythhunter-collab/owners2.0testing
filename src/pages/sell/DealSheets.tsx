@@ -84,6 +84,12 @@ export function AgreementSheet({ sale, onClose, onSign }: SheetProps & { onSign:
       title={`Aircraft sale agreement · ${TAIL_NUMBER}`}
       subtitle="9 pages, bizav.ai standard form, New York law"
       icon={<img className={styles.tint} src={ballotIcon} alt="" />}
+      action={
+        <button type="button" className={pageStyles.primary} onClick={onSign}>
+          <img src={faceIdIcon} alt="" />
+          Sign agreement with Face ID
+        </button>
+      }
       onClose={onClose}
     >
       <button type="button" className={styles.readMore}>
@@ -125,10 +131,6 @@ export function AgreementSheet({ sale, onClose, onSign }: SheetProps & { onSign:
         </p>
         <p>Authorised signatory for the seller</p>
       </div>
-      <button type="button" className={pageStyles.primary} onClick={onSign}>
-        <img src={faceIdIcon} alt="" />
-        Sign agreement with Face ID
-      </button>
     </BottomSheet>
   )
 }
@@ -138,6 +140,7 @@ export function PayoutSheet({ sale, onClose, onLock }: SheetProps & { onLock: ()
     <BottomSheet
       title={<span className={styles.amount}>{dollars(sale.offer.deposit)}</span>}
       subtitle="Deposit into escrow"
+      action={<Continue onClick={onLock}>Lock payout account</Continue>}
       onClose={onClose}
     >
       <div className={styles.chips}>
@@ -164,7 +167,6 @@ export function PayoutSheet({ sale, onClose, onLock }: SheetProps & { onLock: ()
         Wire details only ever appear here in the app. An email with new details is fraud: tell us
         straight away.
       </AmberNote>
-      <Continue onClick={onLock}>Lock payout account</Continue>
     </BottomSheet>
   )
 }
@@ -178,6 +180,16 @@ export function SurveyDaySheet({ sale, onClose, onPick }: SheetProps & { onPick:
     <BottomSheet
       title={`Give ${offer.name}’s surveyor access`}
       subtitle="A check of the aircraft against its verified record, in the hangar at William P. Hobby. It is not an inspection: nothing is opened up and nothing is repaired."
+      action={
+        <button
+          type="button"
+          className={pageStyles.primary}
+          disabled={!day}
+          onClick={() => day && onPick(day)}
+        >
+          {day ? `Book ${day}` : 'Pick a day'}
+        </button>
+      }
       onClose={onClose}
     >
       <fieldset className={styles.days}>
@@ -202,21 +214,18 @@ export function SurveyDaySheet({ sale, onClose, onPick }: SheetProps & { onPick:
       </fieldset>
       <SurveyChecks />
       <WithdrawNote />
-      <button
-        type="button"
-        className={pageStyles.primary}
-        disabled={!day}
-        onClick={() => day && onPick(day)}
-      >
-        {day ? `Book ${day}` : 'Pick a day'}
-      </button>
     </BottomSheet>
   )
 }
 
 export function BookedSheet({ sale, onClose, onContinue }: SheetProps & { onContinue: () => void }) {
   return (
-    <BottomSheet title="Survey" subtitle={`${stepOf('booked')} · at William P. Hobby`} onClose={onClose}>
+    <BottomSheet
+      title="Survey"
+      subtitle={`${stepOf('booked')} · at William P. Hobby`}
+      action={<Continue onClick={onContinue}>Continue</Continue>}
+      onClose={onClose}
+    >
       <div className={styles.card}>
         <div className={styles.between}>
           <span className={styles.quietChip}>Nothing needed from you</span>
@@ -232,7 +241,6 @@ export function BookedSheet({ sale, onClose, onContinue }: SheetProps & { onCont
       </div>
       <SurveyChecks />
       <WithdrawNote />
-      <Continue onClick={onContinue}>Continue</Continue>
     </BottomSheet>
   )
 }
@@ -247,10 +255,9 @@ export function PassedSheet({ onClose, onContinue }: SheetProps & { onContinue: 
           <img src={checkGreenLarge} alt="" />
         </span>
       }
+      action={<Continue onClick={onContinue}>Continue</Continue>}
       onClose={onClose}
-    >
-      <Continue onClick={onContinue}>Continue</Continue>
-    </BottomSheet>
+    />
   )
 }
 
@@ -283,6 +290,7 @@ export function ChecksSheet({ sale, onClose, onContinue }: SheetProps & { onCont
     <BottomSheet
       title="Before closing"
       subtitle={`${stepOf('checks')} · closing ${offer.closeDay} 2026`}
+      action={<Continue onClick={onContinue}>Continue to closing</Continue>}
       onClose={onClose}
     >
       <div className={styles.card}>
@@ -313,7 +321,6 @@ export function ChecksSheet({ sale, onClose, onContinue }: SheetProps & { onCont
         One for your tax adviser: where the aircraft is when title passes can affect sales and use
         tax. Handover is in Texas. bizav.ai does not give tax advice.
       </AmberNote>
-      <Continue onClick={onContinue}>Continue to closing</Continue>
       <p className={styles.footnote}>Aira tells you straight away if anything here needs you.</p>
     </BottomSheet>
   )
@@ -332,6 +339,7 @@ export function ClosingSheet({ sale, onClose, onContinue }: SheetProps & { onCon
     <BottomSheet
       title="Closing"
       subtitle={`${stepOf('closing')} · ${sale.offer.closeDay} 2026`}
+      action={<Continue onClick={onContinue}>Continue to closing</Continue>}
       onClose={onClose}
     >
       <div className={styles.card}>
@@ -360,7 +368,6 @@ export function ClosingSheet({ sale, onClose, onContinue }: SheetProps & { onCon
           ]}
         />
       </div>
-      <Continue onClick={onContinue}>Continue to closing</Continue>
       <div className={styles.wire}>
         <span>
           <img className={styles.tint} src={bankIcon} alt="" />

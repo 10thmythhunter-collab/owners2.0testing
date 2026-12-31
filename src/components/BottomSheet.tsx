@@ -7,8 +7,10 @@ type Props = {
   subtitle?: ReactNode
   /** Above the title. */
   icon?: ReactNode
+  /** The main action. Stays in view under the scrolling content. */
+  action: ReactNode
   onClose: () => void
-  children: ReactNode
+  children?: ReactNode
 }
 
 /* Same as the `sheet-out` animation. */
@@ -17,7 +19,7 @@ const DISMISS_DISTANCE = 90
 
 /** iOS-style sheet over a blurred page. Closes with a tap outside, Escape or a swipe down on its
     top edge. Render it as a direct child of the page, next to its content. */
-export function BottomSheet({ title, subtitle, icon, onClose, children }: Props) {
+export function BottomSheet({ title, subtitle, icon, action, onClose, children }: Props) {
   const titleId = useId()
   const overlayRef = useRef<HTMLDivElement>(null)
   const sheetRef = useRef<HTMLDivElement>(null)
@@ -53,6 +55,7 @@ export function BottomSheet({ title, subtitle, icon, onClose, children }: Props)
     <div
       ref={overlayRef}
       className={styles.overlay}
+      data-bottom-sheet
       data-closing={isClosing || undefined}
       onClick={(event) => event.target === event.currentTarget && close()}
       onKeyDown={(event) => event.key === 'Escape' && close()}
@@ -82,6 +85,7 @@ export function BottomSheet({ title, subtitle, icon, onClose, children }: Props)
           </header>
           {children}
         </div>
+        <div className={styles.action}>{action}</div>
       </div>
     </div>
   )

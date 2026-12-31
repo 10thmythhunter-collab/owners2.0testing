@@ -7,7 +7,7 @@ import styles from './Screen.module.css'
 /** Shared base of every page: sky and status bar. */
 export function Screen({ theme, children }: { theme: Theme; children: ReactNode }) {
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-page>
       <SkyBackground theme={theme} />
       <StatusBar />
       {children}
