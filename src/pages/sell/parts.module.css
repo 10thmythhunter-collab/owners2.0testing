@@ -8,66 +8,12 @@
   margin-left: -10px;
 }
 
-.stepper {
-  width: 100%;
-  color: #f3f3f3;
-  font-size: 14px;
-}
-
-.stepper p {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-}
-
-.stepIcon {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.2);
-}
-
-/* Next to the title, because the sun shines in the right corner. */
-.stepCount::before {
-  content: '·';
-  margin-right: 9px;
-}
-
-.segments {
-  display: flex;
-  gap: 4px;
-  margin-top: 10px;
-}
-
-.segments i {
-  flex: 1;
-  overflow: hidden;
-  height: 3px;
-  border-radius: 2px;
-  background: rgb(255 255 255 / 0.3);
-}
-
-/* Fills up while the plane flies to the new step: same times as in FlightPath.tsx. */
-.segments i::before {
-  content: '';
-  display: block;
-  height: 100%;
-  background: #fff;
-  scale: 0 1;
-  transform-origin: left;
-  transition: scale 1700ms cubic-bezier(0.65, 0, 0.35, 1) 350ms;
-}
-
-.segments i[data-done]::before {
-  scale: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .segments i::before {
-    transition: none;
-  }
+.stepCount {
+  color: rgb(255 255 255 / 0.85);
+  font-size: 15px;
+  font-weight: 510;
+  line-height: 20px;
+  text-align: center;
 }
 
 .bar {
@@ -81,7 +27,8 @@
   gap: 8px;
   padding: 16px var(--page-gutter) max(28px, env(safe-area-inset-bottom));
   background: #fff;
-  box-shadow: 0 -4px 20px #0b1b3f1f;
+  /* The second one continues the bar below, where iOS can leave a strip under fixed elements. */
+  box-shadow: 0 -4px 20px #0b1b3f1f, 0 100px 0 #fff;
 }
 
 .aira {
@@ -166,6 +113,10 @@
 }
 
 /* Dark theme */
+[data-theme='dark'] .bar {
+  box-shadow: 0 -4px 20px #0b1b3f1f, 0 100px 0 var(--color-sky-end);
+}
+
 [data-theme='dark'] .chip {
   background: rgb(67 221 20 / 0.16);
   color: #6fe64a;

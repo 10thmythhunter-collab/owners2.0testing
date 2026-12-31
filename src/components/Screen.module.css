@@ -4,7 +4,8 @@
   width: 100%;
   min-height: var(--page-min-height, 100svh);
   overflow-x: clip;
-  background: var(--color-bg);
+  /* Only seen if the sky doesn't reach the bottom edge. */
+  background: var(--color-sky-end);
 }
 
 /* Opened from the Home Screen, iOS reports a screen that is shorter by the status bar

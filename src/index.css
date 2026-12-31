@@ -4,6 +4,8 @@
 
   --color-bg: #f0f1f6;
   --color-surface: #fff;
+  /* The lower end of the sky. */
+  --color-sky-end: #1f59a7;
   --color-text: #1e1e1e;
   --color-text-muted: #1e1e1e99;
   /* Lighter blocks inside a card. */
@@ -69,14 +71,14 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-/* Opened from the Home Screen, iOS can show this color in a strip at the bottom edge.
-   It matches the lower end of each sky. */
-@media (display-mode: standalone), (display-mode: fullscreen) {
+/* Phones: the color past the ends of the page, which iOS shows in a strip at the bottom edge and
+   while the page bounces. It continues whatever the page ends with: the sky or a light sheet. */
+@media not all and (min-width: 768px) and (min-height: 500px) {
   :root {
-    background: #1f59a7;
+    background: var(--color-sky-end);
   }
 
-  :root[data-theme='dark'] {
-    background: #0e2048;
+  :root:not([data-theme='dark']):has([data-surface='sheet']) {
+    background: var(--color-bg);
   }
 }

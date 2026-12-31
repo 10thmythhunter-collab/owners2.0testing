@@ -17,7 +17,7 @@ import {
   SurveyDaySheet,
 } from './DealSheets'
 import { FlightPath } from './FlightPath'
-import { BackButton, Stepper } from './parts'
+import { BackButton, StepCount } from './parts'
 import { STAGE_STEP, stageContent, STEP_COUNT, type DealStage, type Sale } from './sale'
 import styles from './sell.module.css'
 
@@ -57,7 +57,7 @@ export function DealPage({ sale, onStage, onSold, onBack }: Props) {
       <main className={styles.steps}>
         {/* Stays on the page from stage to stage, so the plane can fly on. */}
         <div className={styles.flight} data-enter="1">
-          <Stepper step={step} />
+          <StepCount step={step} />
           <FlightPath step={step} onArrive={isLanding ? onSold : undefined} />
         </div>
 

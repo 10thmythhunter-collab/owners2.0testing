@@ -12,7 +12,7 @@ import { BottomSheet } from '../../components/BottomSheet'
 import { FaceIdPrompt } from '../../components/FaceIdPrompt'
 import { SnapCarousel } from '../../components/SnapCarousel'
 import { SwitchCard } from '../../components/SwitchCard'
-import { BackButton, Stepper } from './parts'
+import { BackButton, StepCount } from './parts'
 import { counselFirms, dollars, type Counsel } from './sale'
 import styles from './sell.module.css'
 import sheetStyles from './sheets.module.css'
@@ -40,7 +40,7 @@ export function CounselPage({ counsel, onContinue, onBack }: Props) {
     <>
       <header className={styles.top} data-enter="1">
         <BackButton onBack={onBack} />
-        <Stepper step={1} />
+        <StepCount step={1} />
       </header>
       <main className={styles.steps}>
         <header className={styles.counselTitle} data-enter="1">

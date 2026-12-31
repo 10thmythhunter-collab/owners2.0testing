@@ -201,7 +201,7 @@
   z-index: 1;
   padding: 16px var(--page-gutter) var(--footer-offset);
   background: #fff;
-  box-shadow: 0 -4px 20px #0b1b3f1f;
+  box-shadow: 0 -4px 20px #0b1b3f1f, 0 100px 0 #fff;
 }
 
 .done {
@@ -223,6 +223,10 @@
 }
 
 /* Dark theme */
+[data-theme='dark'] .footer {
+  box-shadow: 0 -4px 20px #0b1b3f1f, 0 100px 0 var(--color-sky-end);
+}
+
 [data-theme='dark'] .inside img {
   filter: brightness(0) invert(1);
 }

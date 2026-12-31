@@ -1,6 +1,9 @@
 .path {
   display: block;
-  width: 100%;
+  /* From one edge of the screen to the other; the ends fade out. */
+  width: calc(100% + 32px);
+  margin: 0 -16px;
+  mask: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
 }
 
 .ahead,
@@ -11,8 +14,7 @@
 
 .ahead {
   stroke: rgb(255 255 255 / 0.35);
-  stroke-dasharray: 4 4;
-  stroke-linecap: round;
+  stroke-dasharray: 4.7 4.2;
 }
 
 .flown {

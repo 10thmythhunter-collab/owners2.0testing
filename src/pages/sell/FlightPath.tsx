@@ -1,51 +1,32 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import styles from './FlightPath.module.css'
 import { STEP_COUNT } from './sale'
 
-/* The bar of the stepper fills with the same times, in parts.module.css. */
-const FLIGHT_MS = 1700
+const FLIGHT_MS = 2400
 /* Lets the sheet over the page disappear first. */
 const TAKEOFF_DELAY = 350
 
 const WIDTH = 370
-const FIRST_X = 28
-const SPACING = (WIDTH - 2 * FIRST_X) / (STEP_COUNT - 1)
-/** Straight bit on both sides of a waypoint. */
-const FLAT = 8
-const CONTRAIL = 74
+const PLANE_X = 185.8
+const PLANE_Y = 40
+/** How far the line climbs away from a parked plane, and where that curve begins and ends. */
+const CLIMB = 16
+const CURVE_START = 24
+const CURVE_END = 62
+/** From the plane to the next waypoint, and between the ones after it. */
+const NEXT_GAP = 84
+const FAR_GAP = 44
+const DASH = 8.9
 
-/* One waypoint per step, by turns low and high. */
-const waypoints = Array.from({ length: STEP_COUNT }, (_, index) => ({
-  x: FIRST_X + index * SPACING,
-  y: index % 2 ? 26 : 46,
-}))
+const clamp = (value: number) => Math.min(1, Math.max(0, value))
+const smooth = (value: number) => clamp(value) ** 2 * (3 - 2 * clamp(value))
 
-/* The curves between the waypoints. */
-const legs = waypoints.slice(1).map((to, index) => {
-  const from = waypoints[index]
-  const middle = (from.x + to.x) / 2
-  return {
-    start: `${from.x + FLAT} ${from.y}`,
-    curve: `C${middle} ${from.y} ${middle} ${to.y} ${to.x - FLAT} ${to.y}`,
-  }
-})
-const route =
-  `M-14 ${waypoints[0].y}` + legs.map(({ start, curve }) => `L${start}${curve}`).join('') +
-  `L${waypoints[STEP_COUNT - 1].x} ${waypoints[STEP_COUNT - 1].y}`
-
-/** How far along the route a waypoint is. The route only ever goes right. */
-function distanceTo(path: SVGPathElement, x: number) {
-  let low = 0
-  let high = path.getTotalLength()
-  for (let i = 0; i < 20; i++) {
-    const middle = (low + high) / 2
-    if (path.getPointAtLength(middle).x < x) low = middle
-    else high = middle
-  }
-  return high
+/** Distance on the screen between the plane and a waypoint that is `steps` away from it. */
+function offsetOf(steps: number) {
+  const distance = Math.abs(steps)
+  const offset = distance <= 1 ? distance * NEXT_GAP : NEXT_GAP + (distance - 1) * FAR_GAP
+  return Math.sign(steps) * offset
 }
-
-const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2)
 
 type Props = {
   /** The plane flies to this waypoint, counted from 1. */
@@ -53,55 +34,90 @@ type Props = {
   onArrive?: () => void
 }
 
-/** The sale as a flight: the plane goes to the next waypoint each time a new step begins. */
+/** The sale as a flight. The plane stays in the middle and the route passes under it: the line is
+    straight on the way, and bends again when the plane stops at the next waypoint. */
 export function FlightPath({ step, onArrive }: Props) {
-  const routeRef = useRef<SVGPathElement>(null)
+  const flownRef = useRef<SVGPathElement>(null)
+  const aheadRef = useRef<SVGPathElement>(null)
   const planeRef = useRef<SVGGElement>(null)
-  const contrailRef = useRef<SVGLinearGradientElement>(null)
-  /** Where the plane is now, as a distance along the route. */
+  const waypointsRef = useRef<SVGGElement>(null)
+  /** The waypoint the plane is at; between two of them while it flies. */
   const position = useRef<number | null>(null)
   const arrive = useRef(onArrive)
-  const [reached, setReached] = useState(step === 1 ? 0 : step)
 
   useEffect(() => {
     arrive.current = onArrive
   })
 
   useEffect(() => {
-    const path = routeRef.current!
-    const total = path.getTotalLength()
-    const target = distanceTo(path, waypoints[step - 1].x)
     let frame = 0
 
-    function place(distance: number) {
-      position.current = distance
-      const { x, y } = path.getPointAtLength(distance)
-      const behind = path.getPointAtLength(Math.max(0, distance - 2))
-      const ahead = path.getPointAtLength(Math.min(total, distance + 2))
-      const angle = (Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180) / Math.PI
-      planeRef.current!.setAttribute('transform', `translate(${x} ${y}) rotate(${angle})`)
-      path.setAttribute('stroke-dasharray', `${distance} ${total + 1}`)
-      contrailRef.current!.setAttribute('x1', String(x - CONTRAIL))
-      contrailRef.current!.setAttribute('x2', String(x))
+    /** `bend` is 0 for a straight line and 1 for the full curve. */
+    function draw(at: number, bend: number, push = 0) {
+      position.current = at
+      const planeX = PLANE_X + push
+      // Nothing has been flown before the first waypoint, so the line behind it stays level.
+      const bendBehind = bend * clamp(at - 1)
+      const heightAt = (offset: number) =>
+        PLANE_Y -
+        CLIMB *
+          (offset < 0 ? bendBehind : bend) *
+          smooth((Math.abs(offset) - CURVE_START) / (CURVE_END - CURVE_START))
+      const offsets = Array.from({ length: STEP_COUNT }, (_, index) => offsetOf(index + 1 - at))
+
+      const line = (from: number, to: number) => {
+        let path = ''
+        for (let offset = from; offset < to; offset += 3) {
+          path += `${path ? 'L' : 'M'}${(planeX + offset).toFixed(2)} ${heightAt(offset).toFixed(2)}`
+        }
+        return path && `${path}L${(planeX + to).toFixed(2)} ${heightAt(to).toFixed(2)}`
+      }
+      flownRef.current!.setAttribute('d', line(-planeX, 0))
+
+      // The dashes leave room for the rings of the waypoints.
+      let ahead = ''
+      let from = 0
+      for (const offset of offsets) {
+        if (offset <= 5) continue
+        if (from < WIDTH - planeX) ahead += line(from, offset - 5)
+        from = offset + 5
+      }
+      aheadRef.current!.setAttribute('d', ahead)
+      aheadRef.current!.setAttribute('stroke-dashoffset', String((at * NEXT_GAP) % DASH))
+
+      planeRef.current!.setAttribute('transform', `translate(${planeX} ${PLANE_Y})`)
+      offsets.forEach((offset, index) => {
+        const waypoint = waypointsRef.current!.children[index]
+        waypoint.setAttribute('cx', String(planeX + offset))
+        waypoint.setAttribute('cy', String(heightAt(offset)))
+        waypoint.toggleAttribute('data-reached', offset <= 1)
+      })
     }
 
-    // Opened in the middle of a sale: the plane is already there. A new sale flies in from the left.
-    const from = position.current ?? (step === 1 ? 0 : target)
-    place(from)
-    if (from === target) return
+    // Opened in the middle of a sale: the plane is already there. A new sale starts with a flight.
+    const from = position.current ?? (step === 1 ? 0 : step)
+    if (from === step) {
+      draw(step, 1)
+      return
+    }
+    const startBend = Number.isInteger(from) && from > 0 ? 1 : 0
+    draw(from, startBend)
 
     const isStill = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let takeoff: number | null = null
     function fly(now: number) {
       takeoff ??= now + TAKEOFF_DELAY
-      const progress = isStill ? 1 : Math.min(1, Math.max(0, (now - takeoff) / FLIGHT_MS))
-      place(from + (target - from) * ease(progress))
-      if (progress < 1) {
-        frame = requestAnimationFrame(fly)
-      } else {
-        setReached(step)
-        arrive.current?.()
-      }
+      const time = isStill ? 1 : clamp((now - takeoff) / FLIGHT_MS)
+      const travelled = smooth((time - 0.08) / 0.7)
+      const bend = startBend * (1 - smooth(time / 0.24)) + smooth((time - 0.72) / 0.28)
+      // Ends on the exact number, so the next flight starts from a waypoint.
+      draw(
+        travelled === 1 ? step : from + (step - from) * travelled,
+        bend,
+        14 * Math.sin(Math.PI * travelled),
+      )
+      if (time < 1) frame = requestAnimationFrame(fly)
+      else arrive.current?.()
     }
     frame = requestAnimationFrame(fly)
     return () => cancelAnimationFrame(frame)
@@ -110,8 +126,8 @@ export function FlightPath({ step, onArrive }: Props) {
   return (
     <svg className={styles.path} viewBox={`0 0 ${WIDTH} 72`} aria-hidden="true">
       <defs>
-        <linearGradient ref={contrailRef} id="contrail" gradientUnits="userSpaceOnUse" y1="0" y2="0">
-          <stop stopColor="#fff" stopOpacity="0.4" />
+        <linearGradient id="contrail" gradientUnits="userSpaceOnUse" x1="60" x2="176" y1="0" y2="0">
+          <stop stopColor="#fff" stopOpacity="0.35" />
           <stop offset="1" stopColor="#fff" />
         </linearGradient>
         <radialGradient id="plane-glow">
@@ -120,23 +136,16 @@ export function FlightPath({ step, onArrive }: Props) {
         </radialGradient>
       </defs>
 
-      {legs.map(({ start, curve }) => (
-        <path key={start} className={styles.ahead} d={`M${start}${curve}`} />
-      ))}
-      <path ref={routeRef} className={styles.flown} d={route} stroke="url(#contrail)" />
-      {waypoints.map(({ x, y }, index) => (
-        <circle
-          key={x}
-          className={styles.waypoint}
-          data-reached={index < reached || undefined}
-          cx={x}
-          cy={y}
-          r="4.2"
-        />
-      ))}
+      <path ref={aheadRef} className={styles.ahead} />
+      <path ref={flownRef} className={styles.flown} stroke="url(#contrail)" />
+      <g ref={waypointsRef}>
+        {Array.from({ length: STEP_COUNT }, (_, index) => (
+          <circle key={index} className={styles.waypoint} r="4.2" />
+        ))}
+      </g>
       <g ref={planeRef}>
         <circle r="17" fill="url(#plane-glow)" />
-        {/* The plane from the design, moved so that it turns around its middle. */}
+        {/* The plane from the design, moved so that its middle is at 0,0. */}
         <path
           transform="translate(-185.8 -40)"
           fill="#fff"

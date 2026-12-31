@@ -607,11 +607,17 @@
   color: #fff;
 }
 
-/* Back arrow, and next to it the stepper on the screen without the plane. */
+/* Back arrow; on the screen without the plane, the number of the step is in the middle. */
 .top {
+  position: relative;
   display: flex;
   align-items: center;
   margin: 0 var(--page-gutter);
+}
+
+.top p {
+  position: absolute;
+  inset-inline: 44px;
 }
 
 .counselTitle {
@@ -732,7 +738,7 @@
 .flight {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
 }
 
 .stage,

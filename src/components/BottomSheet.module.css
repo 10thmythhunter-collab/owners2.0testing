@@ -24,7 +24,8 @@
   border-radius: 32px 32px 0 0;
   outline: none;
   background: var(--color-surface);
-  box-shadow: 0 -8px 32px #0b1b3f1f;
+  /* The second one continues the sheet below, where iOS can leave a strip under fixed elements. */
+  box-shadow: 0 -8px 32px #0b1b3f1f, 0 100px 0 var(--color-surface);
   color: var(--color-navy);
   transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
